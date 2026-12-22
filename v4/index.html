@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183e36"><meta name="description" content="Wonderlings — an original, compassionate virtual companion and miniature ecosystem simulation.">
+<title>Wonderlings • The Age of Little Wonders</title>
+<style>
+/* DESIGN SYSTEM: coherent shell, accessible focus, responsive drawer, optional motion and HUD. */
+:root{color-scheme:light;--bg:#f5f4ed;--panel:#fffefa;--ink:#20372f;--muted:#62766c;--line:#dce4d7;--accent:#24634f;--accent2:#d7eadb;--warm:#e7a257;--shadow:0 8px 32px #23422b0c;--radius:18px;--side:238px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body[data-theme=dark]{color-scheme:dark;--bg:#12251f;--panel:#1b3329;--ink:#eff7e9;--muted:#bfd0be;--line:#3d554a;--accent:#a9e4b9;--accent2:#294f3d;--warm:#e9bd7f;--shadow:0 8px 32px #0003}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.65rem .85rem}button{cursor:pointer;font-weight:650;min-height:44px}button:hover{background:var(--accent2)}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}button.ghost{background:transparent}button.active{background:var(--accent2);border-color:var(--accent)}button.danger{color:#b34c44}body[data-theme=dark] button.danger{color:#ffb4ab}a{color:var(--accent)}:focus-visible{outline:3px solid #d28b32;outline-offset:3px}input,textarea,select{max-width:100%;min-height:44px}textarea{width:100%;min-height:90px;resize:vertical}label{display:block;font-weight:650;margin:.4rem 0 .2rem}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15}h1{font-size:clamp(1.9rem,4vw,3.25rem);letter-spacing:-.04em}h2{font-size:1.65rem;letter-spacing:-.03em}h3{font-size:1rem}p+ p{margin-top:.7rem}small,.muted{color:var(--muted)}.small{font-size:.82rem}.skip{position:absolute;left:8px;top:-100px;z-index:100;background:var(--panel);padding:1rem}.skip:focus{top:8px}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:15px;background:var(--panel);border-bottom:1px solid var(--line);padding:.65rem clamp(.8rem,2vw,1.6rem);min-height:68px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-family:Georgia,serif;font-size:1.5rem;font-weight:bold;white-space:nowrap}.brandmark{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent2);font-size:1.3rem}.topnav{display:flex;gap:6px}.topnav button{border:0;background:transparent;white-space:nowrap}.topnav button.active{background:var(--accent2)}.spacer{flex:1}.top input{width:clamp(90px,19vw,215px);min-width:0}.status{font-size:.75rem;white-space:nowrap;color:var(--muted)}.mobile{display:none}.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - 70px)}aside{position:sticky;top:69px;align-self:start;max-height:calc(100vh - 69px);overflow:auto;padding:1.25rem .8rem;border-right:1px solid var(--line)}.sidebarHeading{font-size:.72rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;font-weight:800;padding:.8rem .75rem .35rem}aside button.nav{width:100%;text-align:left;background:transparent;border:0;display:flex;gap:.75rem;align-items:center;padding:.65rem .8rem;color:var(--muted)}aside button.nav.active{color:var(--accent);background:var(--accent2)}aside .navicon{width:1.3rem;text-align:center;font-size:1.1rem}.sidefoot{border-top:1px solid var(--line);margin-top:1rem;padding:.8rem;display:grid;gap:.25rem}main{min-width:0;max-width:1500px;width:100%;margin:0 auto;padding:1.7rem clamp(1rem,3vw,2.6rem) 3rem}.crumb{font-size:.78rem;color:var(--muted);margin-bottom:.9rem}.heading{display:flex;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:1.1rem}.heading p{margin-top:.45rem;max-width:65ch}.hud{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.1rem}.pill{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:.35rem .75rem;font-size:.83rem;font-weight:650;white-space:nowrap}.pill.green{background:var(--accent2);color:var(--accent)}.layout2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:1.15rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1rem}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:1.15rem;box-shadow:var(--shadow);min-width:0}.card+.card.stack{margin-top:1rem}.card h2,.card h3{margin-bottom:.55rem}.card p{margin:.25rem 0 .65rem}.card .eyebrow{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}.section{margin:1.6rem 0 .75rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem}.section h2{font-size:1.5rem}.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.actions>*{flex:0 1 auto}.fieldrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}.fieldrow>div{flex:1 1 120px}.fieldrow input,.fieldrow select{width:100%}.scene{position:relative;overflow:hidden;border:1px solid #a9c5a6;border-radius:20px;background:#b4d8c3;min-height:310px;isolation:isolate;box-shadow:var(--shadow)}.scene canvas{display:block;width:100%;height:clamp(310px,35vw,445px);touch-action:manipulation}.scene-overlay{pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1rem;color:#1b382e}.scene-overlay .scene-tag{align-self:flex-start;background:#fffc;border:1px solid #fff;box-shadow:0 5px 15px #24452c18;padding:.35rem .7rem;border-radius:99px;font-weight:bold;font-size:.79rem}.speech{align-self:center;max-width:90%;background:#fffffff2;border-radius:14px;padding:.5rem .85rem;text-align:center;box-shadow:0 4px 12px #183b2b20;font-size:.9rem}.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.75rem}.care button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.65rem .25rem;font-size:.78rem}.care button span{font-size:1.45rem;line-height:1.3}.meter{margin:.75rem 0}.meterlabel{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;font-weight:650;margin-bottom:.25rem}.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--accent);transition:width .3s}.minihead{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.tag{font-size:.73rem;font-weight:750;border-radius:99px;padding:.25rem .55rem;background:var(--accent2);color:var(--accent)}.feature-icon{font-size:1.8rem;line-height:1.2;margin-bottom:.4rem}.item{display:flex;justify-content:space-between;gap:1rem;align-items:start;padding:.8rem 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item p{margin:.15rem 0}.hr{border:0;border-top:1px solid var(--line);margin:1rem 0}.timeline{list-style:none;margin:0;padding:0}.timeline li{border-left:2px solid var(--line);padding:.2rem 0 .8rem 1rem;margin-left:.25rem}.timeline time{display:block;color:var(--muted);font-size:.75rem}.journal{white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:1rem;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.avatar{width:100%;height:158px;display:block;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--bg))}.habitat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.tile{border:1px solid var(--line);border-radius:12px;padding:.65rem;min-height:98px;background:var(--bg);text-align:center}.tile .feature-icon{font-size:1.7rem}.tile small{display:block}.gameboard{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:.9rem 0}.gameoptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:.6rem}.gameoptions button{min-height:55px;white-space:normal}.toast{position:fixed;bottom:1rem;right:1rem;max-width:min(90vw,375px);z-index:40;background:var(--ink);color:var(--panel);border-radius:12px;padding:.8rem 1.1rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.scrim{display:none}.loading{padding:4rem;text-align:center}.results button{display:block;width:100%;text-align:left;margin:.3rem 0}.notice{padding:.8rem;border:1px solid var(--line);background:var(--accent2);border-radius:12px;margin:.75rem 0}.colorchip{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:50%}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.6rem;border-bottom:1px solid var(--line);vertical-align:top}details{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.7rem 0;background:var(--panel)}summary{cursor:pointer;font-weight:750}details>p,details>ul{margin:.7rem 0}.check{display:flex;align-items:center;gap:.7rem;margin:.4rem 0}.check input{min-height:auto;width:18px;height:18px}.mini-icon{font-size:1.2rem}.footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;color:var(--muted);font-size:.8rem}.readout{font-family:ui-monospace,monospace;font-size:.82rem;overflow-wrap:anywhere}.constellation{position:fixed;inset:0;pointer-events:none;z-index:-1;display:none;opacity:.25;background-image:radial-gradient(circle,#f2dba2 1px,transparent 1.6px),radial-gradient(circle,#9ee6b4 1px,transparent 1.5px);background-size:97px 117px,167px 159px;background-position:0 0,40px 32px}body.stars{background-color:#172d27}body.stars .constellation{display:block}body.zen .hud,body.zen .care,body.zen .home-extras{display:none}body.reduce *{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1050px){:root{--side:190px}.topnav{display:none}.layout2{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr)}}@media(max-width:790px){.mobile{display:inline-flex}.shell{display:block}aside{position:fixed;left:0;top:0;height:100dvh;max-height:100dvh;width:min(83vw,310px);background:var(--panel);z-index:32;transform:translateX(-105%);transition:transform .18s;box-shadow:var(--shadow);border-right:1px solid var(--line)}body.drawer aside{transform:translateX(0)}body.drawer .scrim{display:block;position:fixed;inset:0;background:#172b24a8;z-index:31}.layout2{grid-template-columns:1fr}.top{gap:.5rem;min-height:63px}.brand{font-size:1.16rem}.brandmark{width:30px;height:30px}.top .status{display:none}.top input{width:100%;max-width:140px}.top .spacer{flex:1}.heading{align-items:start;flex-direction:column}.scene canvas{height:330px}.care{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding:1.2rem .85rem 2rem}.grid.two{grid-template-columns:1fr}.top #themeBtn{padding:.5rem}.habitat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.top .brandmark{display:none}.care{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{.top,aside,.scrim,.toast,button,.care,.constellation,.hud{display:none!important}.shell{display:block}main{padding:0;max-width:none}body,.card{background:#fff!important;color:#111!important;box-shadow:none}.card{break-inside:avoid}.layout2,.grid{display:block}.scene canvas{height:260px}.footer{color:#333}}
+
+/* LIVING LAYER styles: aero glass, layered shadows, warm and cool ambient light */
+body{background-image:radial-gradient(80vw 60vh at 8% -10%,#ffd98a40,transparent),radial-gradient(70vw 60vh at 100% 8%,#7fe0c038,transparent);background-attachment:fixed}
+.top,.card,aside,.wl-dock details{background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.card{box-shadow:inset 0 1px #fff5,0 2px 5px #0d2b1b10,0 20px 40px -20px #0d2b1b50}
+.scene canvas.wl-air{position:absolute;inset:0;height:100%;pointer-events:none;mix-blend-mode:screen}
+main :is(h1,h2,h3){scroll-margin-top:85px}
+.wl-dock{position:fixed;right:.8rem;bottom:.8rem;z-index:25;display:grid;justify-items:end;max-width:min(88vw,290px)}
+.wl-dock details{max-height:42vh;overflow:auto;margin:.2rem 0}
+#wlToc button{display:block;width:100%;text-align:left;border:0;background:transparent}
+#wlOrb{width:80px;height:80px;margin:.5rem auto;border-radius:50%;transform:scale(.5);background:radial-gradient(circle at 35% 30%,#fff,#a8e6c4 45%,#2f7a62);box-shadow:0 0 34px #8fe0bd}
+.wl-harm{padding:1rem 1rem 8rem;text-align:center}
+@media print{.wl-dock{display:none}}
+/* WEBGPU LAYER + 2026 design upgrade */
+#wlSky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.scene canvas.wl-gpuc{position:absolute;inset:0;height:100%;pointer-events:none;mix-blend-mode:screen}
+body[data-fx=off] :is(#wlSky,.wl-gpuc,.wl-air){display:none}
+.card{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,-200px),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);border-radius:24px}
+@property --wl-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.scene{border:3px solid transparent;border-radius:28px;background:linear-gradient(#b4d8c3,#b4d8c3) padding-box,conic-gradient(from var(--wl-a),#ffd98a,#7fe0c0,#a7b8ff,#ffb3c8,#ffd98a) border-box;animation:wlSpin 16s linear infinite;box-shadow:0 35px 70px -30px #0d2b1b90,0 0 45px -12px #7fe0c0aa}
+@keyframes wlSpin{to{--wl-a:360deg}}
+h1,h2{text-wrap:balance}
+main h1{width:fit-content;background:linear-gradient(100deg,var(--accent),color-mix(in oklab,var(--accent) 45%,#3d7fe0),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports (animation-timeline:view()){main .card{animation:wlRise linear both;animation-timeline:view();animation-range:entry 0px entry 150px}}
+@keyframes wlRise{from{opacity:.25;translate:0 26px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+#wlStudio{width:min(92vw,370px);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:24px;padding:1.2rem;color:var(--ink);background:var(--panel);box-shadow:0 30px 90px -20px #0008;opacity:0;translate:0 18px;transition:opacity .3s,translate .3s,display .3s allow-discrete,overlay .3s allow-discrete}
+#wlStudio:popover-open{opacity:1;translate:0 0}
+@starting-style{#wlStudio:popover-open{opacity:0;translate:0 18px}}
+#wlStudio::backdrop{background:#0b1f1866;backdrop-filter:blur(5px)}
+@media print{#wlSky{display:none}}
+/* Evolution gallery */
+#wlGallery{width:min(96vw,940px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:24px;padding:1.2rem;color:var(--ink);background:var(--panel)}
+#wlGallery::backdrop{background:#0b1f1880;backdrop-filter:blur(6px)}
+.wl-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
+.wl-row figure{margin:0;text-align:center;font-size:.72rem}
+.wl-row canvas{display:block;width:100%;height:auto;border-radius:16px;background:radial-gradient(circle at 50% 35%,var(--accent2),transparent 72%)}
+@media(max-width:560px){.wl-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Ecosystem Builder and extra glow */
+.card:hover{box-shadow:0 0 0 1px #8ff0d077,0 0 38px #7fd8ff55,0 24px 50px -22px #0d2b1b90}
+button{transition:box-shadow .25s,translate .2s}button:hover:not(:disabled){translate:0 -2px;box-shadow:0 0 22px color-mix(in oklab,var(--accent) 65%,transparent)}
+.wl-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:60;box-shadow:0 0 14px 3px currentColor}
+#wlEcoPanel{margin-top:1rem}#wlEcoPanel progress{accent-color:var(--accent);vertical-align:middle}
+.wl-habitats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem;margin-bottom:1rem}
+.wl-habitats article{padding:.8rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,color-mix(in oklab,var(--accent) 18%,transparent),transparent 70%)}
+.wl-quiz{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}.wl-quiz :is(h3,p){width:100%;margin:0}
+.wl-report{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.4rem;margin-bottom:1rem}.wl-report :is(h3,p){grid-column:1/-1;margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><div class="constellation" aria-hidden="true"></div>
+<header class="top"><button class="mobile" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button><a class="brand" href="#home"><span class="brandmark" aria-hidden="true">✿</span>Wonderlings</a><nav class="topnav" id="topnav" aria-label="Primary navigation"></nav><div class="spacer"></div><input id="search" type="search" placeholder="Search the world…" aria-label="Search modules and memories"><span id="connect" class="status" aria-live="polite">Local world</span><button id="themeBtn" aria-label="Switch color theme" title="Switch color theme">◐</button></header>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="shell"><aside id="side" aria-label="World navigation"></aside><main id="main" tabindex="-1"><div class="loading">A little world is waking up…</div></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><main><h1>Wonderlings</h1><p>A compassionate companion and ecology simulation. JavaScript is needed for interactive care, saving, and procedural worlds. No account is required.</p><p>Keep this file to reopen the game offline. Enable JavaScript and reload to begin.</p></main></noscript>
+<script type="module">
+/* ================================================================
+   WONDERLINGS — Foster + Navi / Planetary Restoration Archive
+   Module contract: route registry + isolated render/action handlers;
+   state schema v1; offline-first, no nonessential network requests.
+   Expansion prompt: Add a module with id, group, icon, title, summary,
+   render and route-specific actions; describe state keys, migration,
+   cleanup, capabilities and error fallback; keep all core routes intact.
+   ================================================================ */
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,min=0,max=100)=>Math.min(max,Math.max(min,v));
+const rand=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const num=(v,def,min,max)=>Number.isFinite(Number(v))?clamp(Number(v),min,max):def;
+const fmt=t=>new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const traits=['Curiosity','Courage','Playfulness','Empathy','Creativity','Sociability','Independence','Patience','Mischief','Music','Nature affinity'];
+const meters=[['nutrition','Nutrition','#62a36b'],['rest','Rest','#8398d5'],['comfort','Comfort','#dda15d'],['curiosity','Curiosity','#9b81c6'],['social','Social fulfillment','#d27ba5'],['confidence','Confidence','#4c9ca3']];
+const families={
+ woodland:{name:'Woodland',icon:'🌿',colors:['#a28462','#e4cda0'],skill:'Ecology'},
+ avian:{name:'Avian',icon:'🐦',colors:['#a87d56','#f5e2c0'],skill:'Agility'},
+ frost:{name:'Frost',icon:'❄️',colors:['#91c4e0','#ebf9fc'],skill:'Astronomy'},
+ ember:{name:'Ember',icon:'🔥',colors:['#dc754d','#ffe0a0'],skill:'Engineering'},
+ ocean:{name:'Ocean',icon:'🌊',colors:['#5cb8c4','#c9f3eb'],skill:'Engineering'},
+ storm:{name:'Storm',icon:'🌩️',colors:['#8589b9','#e4dfef'],skill:'Agility'},
+ crystal:{name:'Crystal',icon:'💎',colors:['#c398da','#f3d9f1'],skill:'Logic'},
+ solar:{name:'Solar',icon:'☀️',colors:['#e5b75b','#fff3af'],skill:'Engineering'},
+ lunar:{name:'Lunar',icon:'🌙',colors:['#a3a7d8','#f2edf9'],skill:'Astronomy'},
+ cosmic:{name:'Cosmic',icon:'✨',colors:['#7765a9','#e0b5e9'],skill:'Astronomy'},
+ fungal:{name:'Fungal',icon:'🍄',colors:['#b76062','#f4d9ba'],skill:'Ecology'},
+ aquatic:{name:'Aquatic',icon:'🐟',colors:['#72a9d6','#d4f4fa'],skill:'Agility'},
+ mechanical:{name:'Mechanical',icon:'⚙️',colors:['#7e969b','#d9e8df'],skill:'Engineering'},
+ luminous:{name:'Bioluminescent',icon:'💡',colors:['#77b8a1','#d4ffb1'],skill:'Music'},
+ aurora:{name:'Aurora Finch',icon:'🌌',colors:['#7bacc6','#d8efcf'],skill:'Astronomy'},
+ mossback:{name:'Mossback',icon:'🐢',colors:['#708c55','#c7ba79'],skill:'Ecology'},
+ moonpetal:{name:'Moonpetal',icon:'🦋',colors:['#a598cb','#f5e3fc'],skill:'Nature'},
+ starwhale:{name:'Starwhale',icon:'🌠',colors:['#537ba7','#b7e8ee'],skill:'Astronomy'},
+ harmony:{name:'Harmony',icon:'🕊️',colors:['#c9bd9f','#fff7d2'],skill:'Diplomacy'}
+};
+const buildings=[
+ {id:'garden',name:'Forest garden',icon:'🌱',cost:8,desc:'Grows food and seeds.',food:4,eco:7},
+ {id:'pond',name:'Pond',icon:'💧',cost:12,desc:'Supports a wetland and water quality.',water:8,eco:8},
+ {id:'feeder',name:'Wildlife feeder',icon:'🌾',cost:6,desc:'Supports fictional visiting birds.',food:3,eco:3},
+ {id:'house',name:'Birdhouse',icon:'🏠',cost:10,desc:'A safe resting place.',comfort:7,eco:4},
+ {id:'greenhouse',name:'Greenhouse',icon:'🪴',cost:18,desc:'Year-round virtual food.',food:8,eco:5},
+ {id:'shelter',name:'Winter shelter',icon:'🏡',cost:10,desc:'Insulation and comfort.',comfort:12,eco:4},
+ {id:'library',name:'Library',icon:'📚',cost:15,desc:'Supports study and stories.',knowledge:8,eco:2},
+ {id:'studio',name:'Music studio',icon:'🎵',cost:12,desc:'Encourages creative expression.',comfort:5,knowledge:5},
+ {id:'observatory',name:'Observatory',icon:'🔭',cost:22,desc:'Unlocks celestial exploration.',knowledge:12,eco:2},
+ {id:'treehouse',name:'Treehouse',icon:'🌳',cost:12,desc:'Shelter and biodiversity.',comfort:6,eco:9},
+ {id:'waterfall',name:'Waterfall',icon:'⛲',cost:20,desc:'Water circulation in the model.',water:12,eco:9},
+ {id:'burrow',name:'Underground burrow',icon:'🪨',cost:9,desc:'Cool, sheltered microhabitat.',comfort:8,eco:4},
+ {id:'school',name:'Community school',icon:'🏫',cost:22,desc:'Supports mentoring.',knowledge:10,eco:2},
+ {id:'solar',name:'Solar workshop',icon:'☀️',cost:20,desc:'Simulated renewable infrastructure.',knowledge:7,eco:5},
+ {id:'sanctuary',name:'Wildlife sanctuary',icon:'🦋',cost:26,desc:'Connects habitat and resting spaces.',comfort:10,eco:14}
+];
+const skills=['Agility','Ecology','Engineering','Music','Logic','Diplomacy','Astronomy','Creativity','Memory','Teamwork','Nature'];
+const seasonNames=['Spring','Summer','Autumn','Winter'];
+const weatherNames=['Clear','Rain','Snow','Aurora','Wind','Cloudy'];
+const comedy=[
+ ['The Wobbles Gazette','A sparrow opens an unauthorized restaurant. Its entire menu is seeds.'],
+ ['Municipal affairs','Twelve pigeons establish a council. Their first motion is lunch.'],
+ ['Engineering desk','A penguin applies to become a solar engineer. Its references are impeccable.'],
+ ['Breaking news','A magpie proposes a Department of Shiny Things. No one knows where the budget went.'],
+ ['Innovation report','A frog discovers jumping and becomes unnecessarily confident.'],
+ ['Finance desk','A raven founds a bank for shiny objects. Interest is paid in bottle caps.'],
+ ['Habitat news','A fox spends three days designing an exceptionally comfortable pillow.'],
+ ['Arts & culture','A beetle conducts a concert with one twig and remarkable enthusiasm.']
+];
+const expeditionList=[
+ {id:'meadow',name:'Dewdrop Meadow',icon:'🌼',duration:30,loot:'seeds',reward:7,desc:'Follow tiny paths through meadow flowers.'},
+ {id:'grove',name:'Whispering Grove',icon:'🌳',duration:60,loot:'food',reward:11,desc:'Gather berries and discover quiet woodland trails.'},
+ {id:'wetland',name:'Moonwell Wetland',icon:'💧',duration:90,loot:'crystals',reward:4,requires:'pond',desc:'Look for wetland life beside reflective pools.'},
+ {id:'ruins',name:'The Forgotten Library',icon:'📜',duration:120,loot:'crystals',reward:6,requires:'library',desc:'Recover a story fragment from a moss-covered ruin.'},
+ {id:'sky',name:'Aurora Ridge',icon:'🌌',duration:150,loot:'crystals',reward:8,requires:'observatory',desc:'Observe the night sky and rare light phenomena.'},
+ {id:'cosmos',name:'The Pocket Cosmos',icon:'🪐',duration:180,loot:'crystals',reward:12,requires:'solar',desc:'Explore an imaginary miniature moon.'}
+];
+const quests=[
+ ['observe','Observe wildlife from a respectful distance','Note species, habitat and behavior without approaching or disturbing wildlife.'],
+ ['native','Learn about a native species','Record one reliable source and why the species matters.'],
+ ['garden','Plan a wildlife-friendly garden','Sketch native vegetation and safe water sources; check local guidance.'],
+ ['winter','Research responsible winter care','Consult a local wildlife organization before feeding wild animals.'],
+ ['litter','Plan a safe litter cleanup','Avoid hazardous materials and follow local rules.'],
+ ['water','Explore water stewardship','Identify an achievable method of reducing water waste.'],
+ ['song','Learn a bird call','Listen without playback or baiting wild birds.'],
+ ['kind','Share a stewardship idea','Invite a willing friend to contribute, with no proof required.']
+];
+const gameDefs=[
+ ['seeds','Seed sorting','🌰','Ecology','choice','Match the seed to the requested color.'],
+ ['flight','Sparrow flight','🐦','Agility','flight','Choose a safe flight lane away from the storm.'],
+ ['music','Chirp orchestra','🎵','Music','memory','Repeat a short pattern of notes.'],
+ ['snow','Snowflake match','❄️','Memory','match','Find matching pairs of winter symbols.'],
+ ['water','Waterway puzzles','💧','Engineering','math','Calculate the water left in a simple fictional reservoir.'],
+ ['garden','Garden restoration','🌱','Ecology','quiz','Choose habitat-supporting actions.'],
+ ['mystery','Mystery expedition','🔎','Logic','sequence','Predict the next element of a pattern.'],
+ ['diplomacy','Creature diplomacy','🤝','Diplomacy','quiz','Find the cooperative solution to a disagreement.'],
+ ['stars','Stargazing','⭐','Astronomy','quiz','Explore basic astronomy concepts.'],
+ ['builder','Habitat construction','🪵','Creativity','math','Solve resource-planning problems.'],
+ ['memory','Memory trails','🍄','Memory','memory','Remember a sequence of woodland symbols.'],
+ ['team','Cooperative gathering','🧺','Teamwork','math','Divide supplies fairly among helpers.']
+];
+const quizBank={
+ garden:[['Which plan supports diverse pollinators?','Native flowers with staggered blooms','One flower species only','Removing every plant'],['What helps healthy soil?','Cover plants and compost where appropriate','Leaving all soil bare','Adding plastic to soil'],['How should you treat wild nests?','Observe from a distance','Move every nest','Touch eggs to inspect them']],
+ diplomacy:[['Two creatures want one berry. What helps?','Offer a fair sharing plan','Hide the berry','Declare a feud'],['A friend needs quiet. What helps?','Give them space','Demand they play','Follow them everywhere'],['A new visitor is shy. What helps?','Let them approach voluntarily','Corner them','Force a greeting']],
+ stars:[['What causes most everyday seasons on Earth?','Axial tilt as Earth orbits the Sun','The Moon changing its shape','Earth stopping its rotation'],['What is the Sun?','A star','A planet','A moon'],['Why do stars appear to move across the sky nightly?','Earth rotates','Stars become clouds','The Sun circles Earth daily']]
+};
+const colors=['#a28462','#e8b768','#86a9cb','#8ab595','#bc8ac1','#d47f75','#d5d4c8','#6b7e9b'];
+const initialPrefs={theme:'light',motion:true,hud:true,stars:false,sound:false,zen:false};
+function creature(name='Wobbles',family='avian',seed=uid(),custom={}){
+ const rng=seeded(seed),f=families[family]||families.avian;
+ return {id:uid(),seed,name:name.slice(0,32)||'Wonderling',family,secondary:null,stage:'Hatchling',born:Date.now(),xp:0,level:1,role:null,traits:Object.fromEntries(traits.map(t=>[t,Math.round(35+rng()*50)])),needs:{nutrition:86,rest:86,comfort:83,curiosity:75,social:80,confidence:70},skills:Object.fromEntries(skills.map(t=>[t,0])),style:{color:f.colors[0],belly:f.colors[1],ears:'round',wings:'small',tail:'plume',eyes:'dark',pattern:'speckled',...custom},interactions:0};
+}
+function seeded(seed){let x=2166136261;for(const c of String(seed)){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
+function fresh(){let p=creature();return {version:1,worldId:uid(),revision:0,updated:Date.now(),lastTick:Date.now(),name:'Willowmere',active:p.id,pets:[p],resources:{food:18,seeds:32,crystals:4},world:{plots:['garden','house',null,null,null,null,null,null,null],water:60,biodiversity:42,moisture:65,season:'Spring',weather:'Clear',temp:16,weatherSource:'Fictional climate',weatherAt:Date.now(),day:1},journal:[{id:uid(),time:Date.now(),kind:'Milestone',text:'Wobbles hatched in Willowmere. A little world began.'}],adventure:null,discoveries:['avian','woodland','frost','ember','ocean','fungal'],quests:[],friends:[],counts:{care:0,games:0,trips:0,builds:0,harvests:0,days:0},prefs:{...initialPrefs},notes:[],newsIndex:-1,lastNews:0,lastHarvest:0,lastMentorDay:-1,worldLevel:1,created:Date.now()}}
+let state,db,storage='Starting…',persistTimer,saveChain=Promise.resolve(),storageBlocked=false,route='home',drawer=false,sceneFrame=0,renderToken=0,game=null,gameTimer=0,preview=null,peer=null,channel=null,rtcRole=null,rtcToken=0,aiEngine=null,aiModule=null,aiBusy=false,aiStatus='Not enabled',searchOrigin='home',searchTerm='',netAllowed=true;
+const pet=()=>state.pets.find(p=>p.id===state.active)||state.pets[0];
+const known=(id)=>buildings.find(b=>b.id===id);
+const has=id=>state.world.plots.includes(id);
+function sanitizeCreature(p){
+ if(!p||typeof p!=='object') throw Error('Invalid creature.');
+ let f=Object.hasOwn(families,p.family)?p.family:'avian',base=creature(String(p.name||'Wonderling'),f,String(p.seed||uid()).slice(0,100));
+ base.id=typeof p.id==='string'&&p.id.length<=100?p.id:uid();base.born=num(p.born,Date.now(),0,Date.now());base.xp=num(p.xp,0,0,1e7);base.level=Math.min(100,1+Math.floor(base.xp/35));base.interactions=num(p.interactions,0,0,1e7);base.stage=stageFor(base.level);base.role=['Teacher','Gardener','Inventor','Musician','Explorer','Architect','Librarian','Steward','Elder'].includes(p.role)?p.role:null;base.secondary=Object.hasOwn(families,p.secondary)?p.secondary:null;
+ for(const k of traits)base.traits[k]=num(p.traits?.[k],base.traits[k],0,100);
+ for(const [k] of meters)base.needs[k]=num(p.needs?.[k],75,30,100);
+ for(const k of skills)base.skills[k]=num(p.skills?.[k],0,0,100);
+ const styles={ears:['round','pointed','none'],wings:['small','large','none'],tail:['plume','curl','none'],eyes:['dark','gold','blue'],pattern:['speckled','striped','plain','stars']};
+ for(const [k,opts] of Object.entries(styles))if(opts.includes(p.style?.[k]))base.style[k]=p.style[k];
+ for(const k of ['color','belly'])if(/^#[0-9a-f]{6}$/i.test(p.style?.[k]||''))base.style[k]=p.style[k];
+ return base;
+}
+function validate(raw){
+ if(!raw||typeof raw!=='object'||raw.version!==1||!Array.isArray(raw.pets)||!raw.pets.length||raw.pets.length>24)throw Error('Unsupported or invalid world schema. Expected version 1 and 1–24 companions.');
+ let s=fresh();s.worldId=String(raw.worldId||uid()).slice(0,100);s.revision=num(raw.revision,0,0,1e9);s.updated=num(raw.updated,Date.now(),0,Date.now());s.lastTick=num(raw.lastTick,Date.now(),0,Date.now());s.created=num(raw.created,Date.now(),0,Date.now());s.name=String(raw.name||'Willowmere').slice(0,40);s.pets=raw.pets.map(sanitizeCreature);if(new Set(s.pets.map(p=>p.id)).size!==s.pets.length)throw Error('Duplicate creature IDs.');s.active=s.pets.some(p=>p.id===raw.active)?raw.active:s.pets[0].id;
+ for(const k in s.resources)s.resources[k]=Math.floor(num(raw.resources?.[k],s.resources[k],0,100000));
+ let w=raw.world||{};s.world.plots=Array.from({length:9},(_,i)=>known(w.plots?.[i])?w.plots[i]:null);for(const k of ['water','biodiversity','moisture'])s.world[k]=num(w[k],s.world[k],0,100);s.world.season=seasonNames.includes(w.season)?w.season:'Spring';s.world.weather=weatherNames.includes(w.weather)?w.weather:'Clear';s.world.temp=num(w.temp,16,-60,60);s.world.weatherSource=String(w.weatherSource||'Fictional climate').slice(0,100);s.world.weatherAt=num(w.weatherAt,Date.now(),0,Date.now());s.world.day=Math.floor(num(w.day,1,1,100000));
+ const list=(v,n)=>Array.isArray(v)?v.slice(0,n):[];s.journal=list(raw.journal,300).filter(x=>x&&typeof x.text==='string').map(x=>({id:String(x.id||uid()).slice(0,100),time:num(x.time,Date.now(),0,Date.now()),kind:String(x.kind||'Memory').slice(0,30),text:x.text.slice(0,2000)}));s.notes=list(raw.notes,150).filter(x=>x&&typeof x.text==='string').map(x=>({id:String(x.id||uid()),time:num(x.time,Date.now(),0,Date.now()),text:x.text.slice(0,2000)}));s.discoveries=[...new Set(list(raw.discoveries,30).filter(x=>Object.hasOwn(families,x)))];for(const p of s.pets)if(!s.discoveries.includes(p.family))s.discoveries.push(p.family);s.quests=[...new Set(list(raw.quests,50).filter(x=>quests.some(q=>q[0]===x)))];s.friends=list(raw.friends,50).filter(x=>x&&typeof x.name==='string').map(x=>({name:x.name.slice(0,32),family:Object.hasOwn(families,x.family)?x.family:'avian',time:num(x.time,Date.now(),0,Date.now())}));
+ for(const k in s.counts)s.counts[k]=Math.floor(num(raw.counts?.[k],0,0,1e7));for(const k in initialPrefs)s.prefs[k]=k==='theme'?raw.prefs?.theme==='dark'?'dark':'light':typeof raw.prefs?.[k]==='boolean'?raw.prefs[k]:initialPrefs[k];s.newsIndex=Math.floor(num(raw.newsIndex,-1,-1,comedy.length-1));s.lastNews=num(raw.lastNews,0,0,Date.now());s.lastHarvest=num(raw.lastHarvest,0,0,Date.now());s.worldLevel=Math.floor(num(raw.worldLevel,1,1,10000));s.lastMentorDay=Math.floor(num(raw.lastMentorDay,-1,-1,100000));
+ let a=raw.adventure;if(a&&expeditionList.some(e=>e.id===a.id)&&s.pets.some(p=>p.id===a.petId))s.adventure={id:a.id,petId:a.petId,started:num(a.started,Date.now(),0,Date.now()),ends:num(a.ends,Date.now(),0,Date.now()+180000)};
+ return s;
+}
+function stageFor(l){return l>=20?'Elder':l>=12?'Guardian':l>=7?'Explorer':l>=3?'Juvenile':'Hatchling'}
+function log(kind,text){state.journal.unshift({id:uid(),time:Date.now(),kind,text:String(text).slice(0,2000)});state.journal.length=Math.min(state.journal.length,300)}
+function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3600)}
+function openDB(){return new Promise((res,rej)=>{if(!globalThis.indexedDB)return rej(Error('IndexedDB unavailable'));const r=indexedDB.open('wonderlings-world',1);r.onupgradeneeded=()=>r.result.createObjectStore('world');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(Error('Database blocked by another tab'))})}
+function readDB(){return new Promise((res,rej)=>{const r=db.transaction('world','readonly').objectStore('world').get('active');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function writeDB(s){return new Promise((res,rej)=>{const tx=db.transaction('world','readwrite'),store=tx.objectStore('world'),r=store.get('active');let conflict=false;r.onsuccess=()=>{if(r.result&&(r.result.worldId!==s.worldId||r.result.revision>=s.revision)){conflict=true;tx.abort()}else store.put(s,'active')};tx.oncomplete=res;tx.onabort=()=>rej(Error(conflict?'Concurrent save detected':tx.error?.message||'Save aborted'));tx.onerror=()=>rej(tx.error)})}
+async function load(){let data=null;try{db=await openDB();data=await readDB();storage='IndexedDB · saved locally'}catch{db=null;try{data=JSON.parse(localStorage.getItem('wonderlings.v1')||'null');storage='Local storage · fallback'}catch{storage='Memory only · export backup'}}try{state=data?validate(data):fresh()}catch(e){storageBlocked=true;state=fresh();storage='Existing save invalid · exports only';toast('Existing save could not be read. Automatic saving paused; use Backup to recover or replace it.')}catchup();applyPrefs();render();if(!storageBlocked)save()}
+function save(){state.updated=Date.now();clearTimeout(persistTimer);storage=storageBlocked?'Conflict / invalid save · export backup':'Saving…';updateStatus();persistTimer=setTimeout(persist,180)}
+function persist(){if(storageBlocked)return;clearTimeout(persistTimer);persistTimer=null;state.revision++;const s=structuredClone(state);saveChain=saveChain.then(async()=>{if(storageBlocked)return;try{if(db){await writeDB(s);storage='IndexedDB · saved locally'}else{let prev=JSON.parse(localStorage.getItem('wonderlings.v1')||'null');if(prev&&(prev.worldId!==s.worldId||prev.revision>=s.revision))throw Error('Concurrent save detected');localStorage.setItem('wonderlings.v1',JSON.stringify(s));storage='Local storage · saved'} }catch(e){storageBlocked=true;storage='Save paused · export backup';toast('Save failed or a concurrent edit was detected. Export your world to keep changes.')}updateStatus()})}
+function mutate(fn,message,redraw=true){fn();discover();save();if(redraw)render();if(message)toast(message)}
+function gain(p,xp,skill=null,amt=0){let old=p.level;p.xp+=xp;p.level=Math.min(100,1+Math.floor(p.xp/35));p.stage=stageFor(p.level);if(skill){p.skills[skill]=clamp((p.skills[skill]||0)+amt);let t=skill==='Music'?'Music':skill==='Ecology'?'Nature affinity':skill==='Diplomacy'?'Empathy':skill==='Agility'?'Courage':'Creativity';p.traits[t]=clamp(p.traits[t]+amt*.2)}if(p.level>old){log('Milestone',p.name+' reached level '+p.level+' — '+p.stage+'.');state.resources.seeds+=3*(p.level-old);if(old<3&&p.level>=3)log('Evolution',p.name+' has grown into a new life stage. Hybrid affinity options are now open.');}}
+function catchup(){let now=Date.now(),mins=Math.max(0,(now-state.lastTick)/60000);if(mins<1)return;let hours=Math.min(72,mins/60);for(const p of state.pets){p.needs.rest=clamp(p.needs.rest+hours*2,50,100);p.needs.nutrition=clamp(p.needs.nutrition-hours*.3,65,100);p.needs.comfort=clamp(p.needs.comfort+hours*.25,65,100);for(const k of ['curiosity','social','confidence'])p.needs[k]=clamp(p.needs[k]+hours*.15,60,100)}if(mins>30){let gifts=Math.min(12,Math.floor(hours/3));state.resources.food+=gifts;state.resources.seeds+=Math.floor(gifts/2);state.world.day+=Math.min(30,Math.floor(mins/1440));state.counts.days+=Math.min(30,Math.floor(mins/1440));log('Welcome home',pet().name+' rested safely and looked after the garden while you were away.'+(gifts?' They gathered '+gifts+' food for your return.':''))}state.lastTick=now;discover()}
+function totals(){return state.world.plots.map(known).filter(Boolean).reduce((a,b)=>{for(const k of ['food','eco','water','comfort','knowledge'])a[k]+=(b[k]||0);return a},{food:0,eco:0,water:0,comfort:0,knowledge:0})}
+function discover(){let w=state.world,t=totals(),unlock=[];if(w.season==='Winter'&&w.biodiversity>=60&&has('shelter'))unlock.push('aurora');if(has('pond')&&has('garden')&&w.water>=70)unlock.push('mossback');if(has('treehouse')&&w.biodiversity>=70)unlock.push('moonpetal');if(has('observatory')&&has('solar'))unlock.push('starwhale');if(state.pets.length>=3&&w.biodiversity>=80&&has('sanctuary'))unlock.push('harmony');if(state.counts.trips>=1)unlock.push('crystal','storm');if(state.counts.games>=3)unlock.push('solar','lunar');if(t.knowledge>=12)unlock.push('mechanical','cosmic');if(w.water>=75)unlock.push('aquatic','luminous');for(const k of unlock)if(!state.discoveries.includes(k)){state.discoveries.push(k);log('Discovery','A new affinity appeared: '+families[k].name+'! You may hatch one in the nursery.')}state.worldLevel=1+Math.floor((state.counts.builds+state.counts.trips+state.quests.length+state.pets.length)/4)}
+function updateStatus(){const e=$('#connect');if(e)e.textContent=(navigator.onLine?'Online':'Offline')+' · '+storage;const s=$('#storageStatus');if(s)s.textContent=storage}
+function applyPrefs(){document.body.dataset.theme=state.prefs.theme;document.body.classList.toggle('stars',state.prefs.stars);document.body.classList.toggle('reduce',!state.prefs.motion);document.body.classList.toggle('zen',state.prefs.zen);$('#themeBtn').setAttribute('aria-label',state.prefs.theme==='light'?'Switch to dark theme':'Switch to light theme')}
+function tone(freq=520,dur=.11){if(!state.prefs.sound)return;try{const ac=tone.ac||(tone.ac=new (window.AudioContext||window.webkitAudioContext)());ac.resume().catch(()=>{});let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+dur)}catch{}}
+function meter(label,v,color='#62a36b'){return '<div class="meter"><div class="meterlabel"><span>'+esc(label)+'</span><span>'+Math.round(v)+'%</span></div><div class="track" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(v)+'"><div class="fill" style="width:'+clamp(v)+'%;background:'+color+'"></div></div></div>'}
+function btn(label,action,cls='',attrs=''){return '<button type="button" class="'+cls+'" data-action="'+esc(action)+'" '+attrs+'>'+label+'</button>'}
+function goBtn(label,id){return btn(label,'go:'+id)}
+function card(title,body,extra=''){return '<section class="card '+extra+'"><h2>'+title+'</h2>'+body+'</section>'}
+function heading(title,sub,action=''){return '<div class="heading"><div><h1>'+title+'</h1><p class="muted">'+sub+'</p></div>'+action+'</div>'}
+function timeline(items){return items.length?'<ul class="timeline">'+items.map(j=>'<li><time>'+esc(fmt(j.time))+' · '+esc(j.kind||'Note')+'</time><div class="journal">'+esc(j.text)+'</div></li>').join('')+'</ul>':'<div class="empty">No entries yet.</div>'}
+function opt(items,selected){return items.map(([v,label])=>'<option value="'+esc(v)+'" '+(v===selected?'selected':'')+'>'+esc(label)+'</option>').join('')}
+function hud(){return state.prefs.hud?'<div class="hud"><span class="pill green">✧ World Lv. '+state.worldLevel+'</span><span class="pill">🌰 '+state.resources.seeds+' seeds</span><span class="pill">🍓 '+state.resources.food+' food</span><span class="pill">💎 '+state.resources.crystals+' crystals</span><span class="pill">🐾 '+state.pets.length+' companions</span><span class="pill">🌿 '+Math.round(state.world.biodiversity)+'% biodiversity</span></div>':''}
+const routes=[
+ ['home','Your world','✿','Companion','Care, companion needs, habitat scene and daily journal',home],
+ ['nursery','Nursery','🥚','Companion','Hatch creatures, switch companions, evolution and roles',nursery],
+ ['creator','Species studio','🎨','Companion','Design genetics, color and shape; portable creatures',creator],
+ ['habitat','Habitat workshop','🌿','Explore','Build a thriving miniature ecosystem and model weather',habitat],
+ ['games','Play & learn','🎲','Explore','Twelve mini-games, science and skill progression',games],
+ ['adventures','Expeditions','🧭','Explore','Timed independent discoveries and exploration',adventures],
+ ['guide','Field guide','📖','Explore','Species encyclopedia, rare discoveries and educational notes',guide],
+ ['society','Civilization','🏘️','Community','Assign roles, mentor companions, build a cooperative community',society],
+ ['friends','Playdates','🤝','Community','Manual peer-to-peer connection, friendship and seed gifts',friends],
+ ['steward','Stewardship','🌱','Community','Optional real-world learning and habitat quests',steward],
+ ['journal','Memory book','📔','Records','Memories, notes, newspaper and printable story',journal],
+ ['lab','Science lab','🔬','Records','Ecology forecast, optional WebGPU and local AI dialogue',lab],
+ ['settings','Settings & backup','⚙','Records','Data sovereignty, import export, display and controls',settings],
+ ['about','Help & credits','ⓘ','Records','How to play, module details, attributions and licenses',about],
+ ['search','Search','⌕','Records','Search modules and records',searchView]
+].map(([id,title,icon,group,summary,render])=>({id,title,icon,group,summary,render}));
+const topRoutes=['home','habitat','games','journal'];
+function nav(){let groups=[...new Set(routes.filter(r=>r.id!=='search').map(r=>r.group))];$('#side').innerHTML='<button class="mobile" id="closeMenu" data-action="close-drawer">✕ Close menu</button>'+groups.map(g=>'<div class="sidebarHeading">'+g+'</div>'+routes.filter(r=>r.group===g&&r.id!=='search').map(r=>'<button class="nav '+(r.id===route?'active':'')+'" data-action="go:'+r.id+'" '+(r.id===route?'aria-current="page"':'')+' title="'+esc(r.summary)+'"><span class="navicon" aria-hidden="true">'+r.icon+'</span>'+r.title+'</button>').join('')).join('')+'<div class="sidefoot"><strong>Little wonders, big worlds.</strong><small>Foster + Navi · PRA</small><small id="storageStatus">'+esc(storage)+'</small></div>';$('#topnav').innerHTML=topRoutes.map(id=>{const r=routes.find(x=>x.id===id);return '<button class="'+(route===id?'active':'')+'" data-action="go:'+id+'" '+(route===id?'aria-current="page"':'')+'>'+r.title+'</button>'}).join('')}
+function render(){if(!state)return;renderToken++;cancelAnimationFrame(sceneFrame);nav();let r=routes.find(x=>x.id===route)||routes[0];try{$('#main').innerHTML='<div class="crumb"><a href="#home">'+esc(state.name)+' Atlas</a> / '+esc(r.group)+' / '+esc(r.title)+'</div>'+hud()+r.render()+'<footer class="footer">Wonderlings · Original virtual life simulation · Local-first · <a href="#about">Help & credits</a></footer>';drawAll();updateDynamic()}catch(e){console.error(e);$('#main').innerHTML=heading('Something needs a little care','Your data has not been erased.')+'<div class="card">'+esc(e.message)+' '+goBtn('Return home','home')+' '+goBtn('Backup','settings')+'</div>'}updateStatus();applyPrefs()}
+function navigate(id){if(!routes.some(r=>r.id===id))id='home';if(id!=='search')$('#search').value='';if(route!==id){if(gameTimer){clearTimeout(gameTimer);gameTimer=0;if(game?.flipped)game.flipped=[]}route=id;if(location.hash!=='#'+id)location.hash=id;render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})}else render();closeDrawer()}
+function closeDrawer(restore=false){drawer=false;document.body.classList.remove('drawer');$('#menuBtn').setAttribute('aria-expanded','false');$('#side').inert=matchMedia('(max-width:790px)').matches;$('#main').inert=false;if(restore)$('#menuBtn').focus()}
+function openDrawer(){drawer=true;document.body.classList.add('drawer');$('#menuBtn').setAttribute('aria-expanded','true');$('#side').inert=false;$('#main').inert=true;$('#closeMenu')?.focus()}
+/* MODULE: Renderer. Native Canvas 2D, seeded procedural forms, adaptive animation.
+   No downloaded assets. The scene is a visual supplement; actions are accessible buttons. */
+function ellipse(c,x,y,rx,ry,fill,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function path(c,points,fill){c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill;c.fill()}
+function creatureArt(c,p,x,y,size,t=0){if(window.wlBeast?.(c,p,x,y,size,t))return;let style=p.style,f=families[p.family],r=seeded(p.seed),s=size/100;let bob=Math.sin(t*1.8)*3;c.save();c.translate(x,y+bob);c.scale(s,s);
+ const a=style.color,b=style.belly,edge='#40392d',fuzz=p.family==='avian'||p.family==='aurora';ellipse(c,0,48,44,8,'#213b2727');
+ if(style.tail!=='none'){c.save();c.translate(34,20);c.rotate(.35);ellipse(c,14,0,28,12,a,edge);if(style.tail==='curl'){ellipse(c,31,-6,14,15,a,edge);ellipse(c,29,-6,8,8,b)}c.restore()}
+ if(style.ears==='pointed'){path(c,[[-42,-20],[-51,-72],[-13,-42]],a,edge);path(c,[[42,-20],[51,-72],[13,-42]],a)}else if(style.ears==='round'&&!fuzz){ellipse(c,-30,-38,18,23,a,edge);ellipse(c,30,-38,18,23,a,edge);ellipse(c,-30,-41,9,12,b);ellipse(c,30,-41,9,12,b)}
+ let grad=c.createRadialGradient(-18,-30,5,0,0,70);grad.addColorStop(0,b);grad.addColorStop(.42,a);grad.addColorStop(1,a);ellipse(c,0,3,47,49,grad,edge);ellipse(c,2,19,32,27,b);
+ if(style.wings!=='none'){c.save();c.translate(-35,10);c.rotate(-.33+Math.sin(t*2)*.08);ellipse(c,-5,4,style.wings==='large'?28:15,style.wings==='large'?32:20,a,edge);c.restore();c.save();c.translate(35,10);c.rotate(.33);ellipse(c,5,4,style.wings==='large'?28:15,style.wings==='large'?32:20,a,edge);c.restore()}
+ if(style.pattern==='speckled'||style.pattern==='stars')for(let i=0;i<14;i++){let px=(r()-.5)*62,py=r()*20-30;if(style.pattern==='stars'){c.fillStyle=b;c.fillRect(px-2,py,4,1);c.fillRect(px,py-2,1,5)}else ellipse(c,px,py,1.8,1.5,b)}
+ if(style.pattern==='striped')for(let i=0;i<3;i++){c.beginPath();c.arc(0,-15-i*6,28,Math.PI*1.1,Math.PI*1.9);c.strokeStyle=b;c.lineWidth=2;c.stroke()}
+ if(fuzz){for(let j=0;j<3;j++){c.save();c.rotate(-.25+j*.25);ellipse(c,0,-46,7,16,a);c.restore()}}
+ let blink=t>0&&Math.sin(t*.8)>.995,eye=style.eyes==='gold'?'#95701e':style.eyes==='blue'?'#47799c':'#26322e';
+ for(const xx of [-17,17]){ellipse(c,xx,-11,7,blink?1:10,eye);if(!blink)ellipse(c,xx-2,-15,2.3,3,'#fff');ellipse(c,xx*1.55,2,6,3.5,'#edb49b99')}
+ if(fuzz||p.family==='aquatic'){path(c,[[-7,0],[7,0],[0,10]],'#e7a44a')}else{ellipse(c,0,1,4,3,edge);c.beginPath();c.arc(0,4,8,0,Math.PI);c.strokeStyle=edge;c.lineWidth=1.7;c.stroke()}
+ for(let i=-1;i<=1;i+=2){ellipse(c,i*19,43,12,6,fuzz?'#c9914e':a,edge)}
+ if(['cosmic','luminous','solar','aurora','harmony','starwhale'].includes(p.family)||p.secondary){for(let i=0;i<5;i++){let ang=i*1.26+t*.25,rr=64+4*Math.sin(i+t);let xx=Math.cos(ang)*rr,yy=Math.sin(ang)*rr;path(c,[[xx,yy-5],[xx+2,yy-1],[xx+6,yy],[xx+2,yy+2],[xx,yy+6],[xx-2,yy+2],[xx-5,yy],[xx-2,yy-1]],'#ffe9a3')}}
+ if(p.family==='fungal'){ellipse(c,0,-38,48,21,'#b95c58',edge);for(let i=0;i<7;i++)ellipse(c,(i-3)*11,-43+Math.sin(i)*4,4,3,'#f5e4c6')}
+ if(p.family==='crystal'){path(c,[[-12,-40],[0,-68],[15,-45],[3,-36]],'#dfb0ed')}
+ if(p.family==='mechanical'){c.fillStyle='#a5b3b0';c.fillRect(-5,-58,10,15);ellipse(c,0,-59,5,5,'#92dbab')}
+ if(p.level>=7){c.beginPath();c.arc(0,1,55,0,Math.PI*2);c.strokeStyle='#fff6b055';c.lineWidth=2;c.stroke()}
+ c.restore();
+}
+function drawTree(c,x,y,s,season){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#836c51';c.fillRect(-5,-70,10,70);const leaf=season==='Autumn'?'#b98248':season==='Winter'?'#477e6a':'#477f63';for(let i=0;i<3;i++){let cy=-50-i*24;ellipse(c,0,cy,33-i*5,27,leaf);ellipse(c,-6,cy-5,20-i*3,17,season==='Winter'?'#dceee7':season==='Autumn'?'#e2b368':'#6fa17c')}c.restore()}
+function canvasFit(canvas){let rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}return [canvas.getContext('2d'),w,h]}
+function drawScene(canvas,t){let [c,w,h]=canvasFit(canvas);if(!c)return;let W=900,H=450;c.setTransform(w/W,0,0,h/H,0,0);let season=state.world.season,weather=state.world.weather,winter=season==='Winter'||weather==='Snow',night=weather==='Aurora';if(!window.wlEco?.(c,t,season,weather)){let sky=c.createLinearGradient(0,0,0,300);sky.addColorStop(0,night?'#172846':winter?'#b1c8d9':'#aad2ca');sky.addColorStop(1,night?'#385d69':'#f6e9cd');c.fillStyle=sky;c.fillRect(0,0,W,H);ellipse(c,725,76,38,38,night?'#e6edc9':'#fff0bf');if(night){for(let i=0;i<55;i++){let rng=seeded('stars'+i);ellipse(c,rng()*900,rng()*220,1.1,1.1,'#f8ffd5')}c.save();c.globalAlpha=.25;c.lineWidth=20;c.strokeStyle='#a7edc4';c.beginPath();c.moveTo(0,85);c.bezierCurveTo(180,5,450,190,900,25);c.stroke();c.restore()}
+ for(let i=0;i<4;i++){c.save();c.globalAlpha=.35;let xx=((i*260+60+t*2)%1100)-80;ellipse(c,xx,55+i%2*34,65,15,'#fff');ellipse(c,xx+24,48+i%2*34,48,17,'#fff');c.restore()}
+ const mountains=winter?['#b7d1d4','#9ebabb','#dce8e6']:['#83ad9e','#6c9b83','#8fb794'];path(c,[[0,220],[130,110],[260,210],[380,125],[520,213],[680,119],[900,235],[900,450],[0,450]],mountains[0]);path(c,[[0,245],[150,192],[290,251],[470,190],[650,244],[810,178],[900,237],[900,450],[0,450]],mountains[1]);c.fillStyle=mountains[2];c.beginPath();c.moveTo(0,268);c.bezierCurveTo(240,220,550,318,900,244);c.lineTo(900,450);c.lineTo(0,450);c.fill();c.fillStyle=winter?'#f2f7ef':'#b9cb93';c.beginPath();c.moveTo(0,335);c.bezierCurveTo(270,270,500,360,900,300);c.lineTo(900,450);c.lineTo(0,450);c.fill();let rng=seeded(state.worldId);
+ for(let i=0;i<15;i++){let xx=rng()*900,yy=243+rng()*55;if(xx>340&&xx<560)continue;drawTree(c,xx,yy,.55+rng()*.7,season)}
+ for(let i=0;i<60;i++){let xx=rng()*900,yy=300+rng()*150;if(winter)ellipse(c,xx,yy,4,1,'#afc8c8');else{c.strokeStyle='#7e9a65';c.lineWidth=1.5;c.beginPath();c.moveTo(xx,yy);c.lineTo(xx-3,yy-7);c.moveTo(xx,yy);c.lineTo(xx+3,yy-5);c.stroke();if(i%5===0)ellipse(c,xx,yy-7,3,3,i%2?'#f1d29a':'#e5a4a3')}}
+ window.wlEcoFlat?.(c,t)}
+ const coords=[[125,330],[775,330],[235,295],[695,295],[50,390],[850,397],[310,382],[600,382],[440,274]];
+ state.world.plots.forEach((id,i)=>{if(!id)return;let b=known(id),[x,y]=coords[i];if(id==='pond'||id==='waterfall'){ellipse(c,x,y,51,19,'#8ab6bc','#6c9f9f');ellipse(c,x-8,y-3,33,6,'#d1eee6')}else if(id==='garden'||id==='greenhouse'){ellipse(c,x,y,42,17,'#907b58');for(let j=0;j<5;j++){let xx=x-25+j*12;ellipse(c,xx,y-8,8,9,'#548651');ellipse(c,xx-3,y-12,4,5,'#7eae61')}}else{c.fillStyle='#e5c99b';c.fillRect(x-20,y-38,40,37);path(c,[[x-29,y-37],[x,y-63],[x+29,y-37]],'#946448');c.fillStyle='#765b3e';c.fillRect(x-6,y-22,12,21)}c.font='20px system-ui';c.textAlign='center';c.fillText(b.icon,x,y-25)});
+ let p=pet(),xx=450+Math.sin(t*.65)*12;creatureArt(c,p,xx,310,1.43*100,t);if(state.pets.length>1)state.pets.filter(v=>v.id!==p.id).slice(0,3).forEach((q,i)=>creatureArt(c,q,348+i*102,394,52,t+i));
+ if(weather==='Rain'||weather==='Snow'){let rr=seeded('precip');c.strokeStyle='#dbeef5b0';for(let i=0;i<90;i++){let x=(rr()*W+t*18)%W,y=(rr()*H+t*(weather==='Rain'?125:26))%H;if(weather==='Snow')ellipse(c,x,y,2,2,'#fff');else{c.beginPath();c.moveTo(x,y);c.lineTo(x-4,y+12);c.stroke()}}}
+}
+function drawAll(){const can=$('#worldCanvas');let reduced=!state.prefs.motion||matchMedia('(prefers-reduced-motion: reduce)').matches;let tok=renderToken;const start=performance.now(),loop=now=>{if(tok!==renderToken||!can?.isConnected)return;drawScene(can,reduced?0:(now-start)/1000);if(!reduced)sceneFrame=requestAnimationFrame(loop)};if(can){drawScene(can,0);if(!reduced)sceneFrame=requestAnimationFrame(loop)}$$('canvas[data-pet]').forEach(c=>{let p=state.pets.find(x=>x.id===c.dataset.pet);if(p){let [ctx,w,h]=canvasFit(c);ctx.clearRect(0,0,w,h);creatureArt(ctx,p,w/2,h*.50,Math.min(w,h)*.74)}});drawPreview()}
+function drawPreview(){let can=$('#previewCanvas');if(!can)return;let fam=$('#cFamily')?.value||'avian',f=families[fam];if(!f)return;let name=$('#cName')?.value||'Wonderling',seed=$('#cSeed')?.value||'wonderlings';preview=creature(name,fam,seed,{color:$('#cColor').value,belly:$('#cBelly').value,ears:$('#cEars').value,wings:$('#cWings').value,tail:$('#cTail').value,eyes:$('#cEyes').value,pattern:$('#cPattern').value});let [ctx,w,h]=canvasFit(can);ctx.clearRect(0,0,w,h);creatureArt(ctx,preview,w/2,h*.5,Math.min(w,h)*.78)}
+/* MODULE: Home, care, creature evolution */
+let lastSpeech='Hello, little world.';
+const phrases=['I think the garden is growing opinions.','I have been researching the aerodynamic properties of snacks.','Aren’t the little things wonderful?','The pigeons are organizing again.','I found a very important stick.','I am quietly plotting a nap.','Would you like to explore with me?'];
+const careActions=[
+ ['feed','🍓','Feed','Use one virtual food.'],['rest','🌙','Rest','Restore energy without waiting.'],['play','🪀','Play','A gentle interaction builds playfulness.'],['comfort','💚','Comfort','Offer quiet company.'],
+ ['groom','🫧','Groom','Refresh comfort.'],['sing','🎵','Sing','Practice music with a companion.'],['explore','🧭','Explore','Choose an optional expedition.'],['chat','💬','Talk','Local scripted conversation.']
+];
+function home(){let p=pet(),w=state.world,f=families[p.family],xp=p.level===100?100:(p.xp%35)/35*100;return heading('A little world of wonders','Welcome to '+esc(state.name)+'. Your companions grow through care, curiosity and kindness.',btn('☯ '+(state.prefs.zen?'Exit zen':'Zen view'),'zen','ghost'))+
+ '<div class="layout2"><section><div class="scene"><canvas id="worldCanvas" aria-label="Animated illustration of '+esc(p.name)+' in a forest garden" role="img"></canvas><div class="scene-overlay"><span class="scene-tag">'+esc(w.season)+' · '+esc(w.weather)+' · '+Math.round(w.temp)+'°C</span><span class="speech" id="speech">'+esc(p.name+': “'+lastSpeech+'”')+'</span></div></div><div class="care">'+careActions.map(([id,icon,label,tip])=>btn('<span aria-hidden="true">'+icon+'</span>'+label,'care:'+id,'','title="'+esc(tip)+'"')).join('')+'</div></section><div class="card"><div class="minihead"><span class="tag">'+f.icon+' '+esc(f.name)+(p.secondary?' × '+esc(families[p.secondary].name):'')+'</span><span class="muted small">Lv. '+p.level+'</span></div><h2 style="margin-top:.65rem">'+esc(p.name)+'</h2><p class="muted">'+esc(p.stage)+(p.role?' · '+esc(p.role):'')+' · '+esc(dominant(p))+'</p>'+meter('Growth to next level',xp,'#d4a45d')+'<hr class="hr">'+meters.map(([k,l,c])=>meter(l,p.needs[k],c)).join('')+'<div class="actions">'+goBtn('Meet companions','nursery')+' '+goBtn('Species studio','creator')+'</div></div></div>'+
+ '<div class="home-extras"><div class="section"><h2>Make today wonderful</h2><span class="muted small">No streaks. No deadlines.</span></div><div class="grid">'+[
+ ['🌱','Tend your home','Keep the garden flourishing.','habitat'],['🎲','Discover together','Play a game and build a skill.','games'],['🧭','A little adventure','Send a companion to explore.','adventures'],['📔','Remember the good','Review stories and memories.','journal']
+ ].map(([i,t,d,r])=>'<article class="card"><div class="feature-icon" aria-hidden="true">'+i+'</div><h3>'+t+'</h3><p class="muted">'+d+'</p>'+goBtn('Open '+t.toLowerCase(),r)+'</article>').join('')+'</div><div class="section"><h2>From the garden</h2>'+btn('Read the Gazette','news')+'</div><div class="grid two">'+card('Latest memories',timeline(state.journal.slice(0,3)))+card('The Wobbles Gazette',state.newsIndex>=0?'<h3>'+esc(comedy[state.newsIndex][0])+'</h3><p>'+esc(comedy[state.newsIndex][1])+'</p>':'<p>Something unusually delightful is about to happen. Open the paper to discover a story.</p>'+btn('Generate headline','news'))+'</div></div>'}
+function dominant(p){return Object.entries(p.traits).sort((a,b)=>b[1]-a[1])[0][0]}
+function doCare(id){let p=pet();if(id==='explore'){navigate('adventures');return}if(id==='chat'){lastSpeech=choose(phrases);$('#speech')?.replaceChildren(p.name+': “'+lastSpeech+'”');tone(650,.13);return}if(id==='feed'&&state.resources.food<1){toast('No food left. Harvest the garden or play a game for supplies.');return}
+ mutate(()=>{const effect={feed:['nutrition',18,'That was a spectacular snack.','Nature',1],rest:['rest',24,'A proper nap is a work of art.',null,0],play:['curiosity',15,'Again! That was delightful.','Agility',2],comfort:['social',18,'Thank you for sitting with me.','Diplomacy',2],groom:['comfort',17,'My floof is officially magnificent.',null,0],sing:['confidence',12,'Chirp chirp! I wrote a song.','Music',3]}[id];if(!effect)return;if(id==='feed')state.resources.food--;p.needs[effect[0]]=clamp(p.needs[effect[0]]+effect[1]);p.interactions++;state.counts.care++;lastSpeech=effect[2];gain(p,3,effect[3],effect[4]);if(p.interactions%5===0)log('Care',p.name+' enjoyed '+p.interactions+' care interactions.');p.traits[id==='play'?'Playfulness':id==='comfort'?'Empathy':'Patience']=clamp(p.traits[id==='play'?'Playfulness':id==='comfort'?'Empathy':'Patience']+1);},null);tone(520+rand(0,180))}
+function nursery(){let p=pet();return heading('The nursery','Every companion has a unique seed, developing traits and its own path. No creature is discarded as it matures.')+'<div class="grid">'+state.pets.map(q=>'<article class="card"><canvas class="avatar" data-pet="'+esc(q.id)+'" role="img" aria-label="Portrait of '+esc(q.name)+'"></canvas><div class="minihead" style="margin-top:.65rem"><h3>'+esc(q.name)+'</h3><span class="tag">Lv. '+q.level+'</span></div><p class="muted">'+esc(families[q.family].name)+' · '+esc(q.stage)+'</p><div class="actions">'+btn(q.id===p.id?'Selected':'Select','select:'+q.id,q.id===p.id?'active':'','aria-pressed="'+(q.id===p.id)+'"')+btn('Export','pet-export:'+q.id)+'</div></article>').join('')+'</div><div class="section"><h2>Hatch a new companion</h2><span class="tag">8 seeds</span></div>'+card('A new arrival','<div class="fieldrow"><div><label for="hatchName">Name</label><input id="hatchName" maxlength="32" placeholder="A little friend"></div><div><label for="hatchFamily">Affinity</label><select id="hatchFamily">'+opt(state.discoveries.map(k=>[k,families[k].icon+' '+families[k].name]),'avian')+'</select></div></div><div class="actions" style="margin-top:.8rem">'+btn('Hatch egg · 8 seeds','hatch','primary')+goBtn('Design a species','creator')+'</div><p class="small muted">Maximum 24 companions per world. Discover more affinities by restoring habitat and exploring.</p>')+'<div class="section"><h2>'+esc(p.name)+'’s development</h2></div><div class="grid two">'+card('Personality',traits.map(t=>meter(t,p.traits[t],'#8ba59b')).join(''))+card('Skills & evolution',skills.map(k=>meter(k,p.skills[k],'#b78a59')).join('')+'<details><summary>Hybrid affinity</summary><p>At level 3, pair the current affinity with a discovered one. This changes appearance, not a creature’s identity. Costs 3 crystals.</p><label for="hybrid">Secondary affinity</label><select id="hybrid">'+opt(state.discoveries.filter(k=>k!==p.family).map(k=>[k,families[k].name]),p.secondary)+'</select> '+btn('Evolve hybrid','hybrid','primary',p.level<3?'disabled':'')+'</details>')+'</div>'}
+function creator(){let p=pet();return heading('Species studio','Create an original genetic recipe. Your chosen seed reproduces the initial personality and pattern; individual experience shapes what follows.')+'<div class="layout2">'+card('Genetic recipe','<div class="fieldrow"><div><label for="cName">Name</label><input id="cName" maxlength="32" value="New Wonderling"></div><div><label for="cSeed">Seed</label><input id="cSeed" maxlength="100" value="'+esc(uid().slice(0,16))+'"></div></div><label for="cFamily">Affinity (discovered species)</label><select id="cFamily">'+opt(state.discoveries.map(k=>[k,families[k].name]),p.family)+'</select><div class="fieldrow"><div><label for="cColor">Body color</label><input id="cColor" type="color" value="'+esc(p.style.color)+'"></div><div><label for="cBelly">Belly color</label><input id="cBelly" type="color" value="'+esc(p.style.belly)+'"></div></div>'+Object.entries({Ears:['round','pointed','none'],Wings:['small','large','none'],Tail:['plume','curl','none'],Eyes:['dark','gold','blue'],Pattern:['speckled','striped','plain','stars']}).map(([k,vals])=>'<label for="c'+k+'">'+k+'</label><select id="c'+k+'">'+opt(vals.map(v=>[v,v]),p.style[k.toLowerCase()])+'</select>').join('')+'<div class="actions" style="margin-top:1rem">'+btn('Hatch design · 8 seeds','custom-hatch','primary')+btn('Randomize seed','random-seed')+btn('Export recipe','recipe-export')+'</div>')+card('Live preview','<canvas id="previewCanvas" class="avatar" style="height:270px" role="img" aria-label="Preview of designed creature"></canvas><p class="muted">The preview changes instantly. Export a recipe to share a fictional species without sharing your world.</p><label for="recipeFile">Import a creature recipe</label><input id="recipeFile" type="file" accept=".json,application/json">'+btn('Load selected recipe','recipe-import')+'<details><summary>How recipes work</summary><p>Seeded pseudorandom generation is deterministic, not biological genetics. The recipe includes appearance, affinity and initial seed. Importing a recipe previews it; hatching creates a new companion.</p></details>')+'</div>'}
+/* MODULE: Habitat simulation. Model scores are game abstractions, not scientific predictions. */
+function habitat(){let w=state.world,t=totals();return heading('Habitat workshop','Build a miniature environment that nourishes wonder, learning and biodiversity.')+'<div class="layout2">'+card('Your nine habitat plots','<div class="habitat-grid">'+w.plots.map((id,i)=>{let b=known(id);return '<div class="tile"><div class="feature-icon">'+(b?b.icon:'·')+'</div><strong>'+esc(b?b.name:'Open plot '+(i+1))+'</strong><small>'+esc(b?'Established':'Ready to build')+'</small>'+ (b?btn('Remove','remove:'+i,'ghost','title="Remove this building; no resource refund"'):btn('Choose','plot:'+i))+'</div>'}).join('')+'</div><div class="fieldrow" style="margin-top:1rem"><div><label for="plotSelect">Plot</label><select id="plotSelect">'+opt(w.plots.map((id,i)=>[String(i),'Plot '+(i+1)+(id?' — '+known(id).name:' — empty')]),String(Math.max(0,w.plots.indexOf(null))))+'</select></div><div><label for="buildingSelect">Build</label><select id="buildingSelect">'+opt(buildings.map(b=>[b.id,b.icon+' '+b.name+' ('+b.cost+' seeds)']),'garden')+'</select></div></div><div class="actions" style="margin-top:.65rem">'+btn('Build habitat','build','primary')+btn('Harvest food & seeds','harvest')+btn('Tend water','water')+btn('Advance simulated day','day')+'</div><p class="small muted" id="harvestTime"></p>')+card('Living ecosystem',meter('Biodiversity',w.biodiversity)+meter('Water quality',w.water,'#62a6c1')+meter('Soil moisture',w.moisture,'#b89c70')+'<p class="small muted">Habitat effects: food +'+t.food+', water +'+t.water+', comfort +'+t.comfort+', knowledge +'+t.knowledge+'. These are fictional gameplay units.</p><hr class="hr"><div class="fieldrow"><div><label for="season">Season</label><select id="season">'+opt(seasonNames.map(x=>[x,x]),w.season)+'</select></div><div><label for="weather">Weather</label><select id="weather">'+opt(weatherNames.map(x=>[x,x]),w.weather)+'</select></div><div><label for="temp">°C</label><input id="temp" type="number" min="-60" max="60" value="'+esc(w.temp)+'"></div></div>'+btn('Set fictional climate','climate','primary')+'<p class="small muted">'+esc(w.weatherSource)+' · '+esc(fmt(w.weatherAt))+'</p><details><summary>Optional live weather</summary><p>Enter approximate coordinates yourself. Only these coordinates go to Open-Meteo after you request it; no GPS, account or background updates.</p><div class="fieldrow"><div><label for="lat">Latitude</label><input id="lat" type="number" min="-90" max="90" step="any" placeholder="52.5"></div><div><label for="lon">Longitude</label><input id="lon" type="number" min="-180" max="180" step="any" placeholder="-113.5"></div></div>'+btn('Fetch weather (online)','weather-fetch')+'<p id="weatherStatus" class="small muted" role="status"></p></details>')+'</div><div class="section"><h2>Construction catalog</h2></div><div class="grid">'+buildings.map(b=>'<article class="card"><div class="minihead"><span class="feature-icon">'+b.icon+'</span><span class="tag">'+b.cost+' seeds</span></div><h3>'+b.name+'</h3><p class="muted">'+b.desc+'</p>'+btn('Select building','building:'+b.id)+'</article>').join('')+'</div>'}
+function advanceDay(){let t=totals(),w=state.world;w.day++;state.counts.days++;w.water=clamp(w.water+(t.water?Math.min(12,t.water): -2)+(w.weather==='Rain'?4:0));w.moisture=clamp(w.moisture+(w.weather==='Rain'?15:w.weather==='Snow'?3:-6)+(has('pond')?3:0));w.biodiversity=clamp(w.biodiversity+Math.max(-1,Math.min(8,t.eco/5))+(w.water>70?1:0));state.resources.food+=Math.max(2,Math.floor(t.food/2));state.resources.seeds+=2+Math.floor(t.eco/12);for(const p of state.pets){p.needs.comfort=clamp(p.needs.comfort+t.comfort/10,65,100);if(p.role){gain(p,2,p.role==='Gardener'?'Ecology':'Teamwork',1);state.resources.seeds++}}log('Habitat','Day '+w.day+': the habitat grew and companions helped one another.');if(w.day%10===0)w.season=seasonNames[(seasonNames.indexOf(w.season)+1)%4]}
+async function fetchWeather(){let status=$('#weatherStatus'),lat=Number($('#lat').value),lon=Number($('#lon').value);if(!$('#lat').value.trim()||!$('#lon').value.trim()||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){status.textContent='Enter valid latitude and longitude.';return}if(!netAllowed||!navigator.onLine){status.textContent='Network disabled or unavailable.';return}if(!confirm('Send these coordinates to Open-Meteo to retrieve current weather?'))return;status.textContent='Fetching weather…';try{let u=new URL('https://api.open-meteo.com/v1/forecast');u.search=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,weather_code',timezone:'auto'});let r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);let j=await r.json(),c=j.current;if(!Number.isFinite(c?.temperature_2m)||!Number.isFinite(c?.weather_code))throw Error('Unexpected response');let code=c.weather_code;mutate(()=>{state.world.temp=clamp(c.temperature_2m,-60,60);state.world.weather=code===0?'Clear':[71,73,75,77,85,86].includes(code)?'Snow':code>=51?'Rain': 'Cloudy';state.world.weatherSource='Open-Meteo snapshot';state.world.weatherAt=Date.now()},'Weather snapshot updated.')}catch(e){if(status.isConnected)status.textContent='Unavailable: '+e.message;toast('Weather fetch failed; fictional climate remains available.')}}
+/* MODULE: Mini-games. Shared round engine, six genuinely distinct activity types. */
+function games(){return heading('Play & learn','Short, replayable challenges without timers or losses unless you choose to restart. Each completed game develops a real in-game skill.')+(game?gamePanel():'')+'<div class="section"><h2>Choose an activity</h2></div><div class="grid">'+gameDefs.map(([id,name,icon,skill,type,desc])=>'<article class="card"><div class="minihead"><span class="feature-icon">'+icon+'</span><span class="tag">'+skill+'</span></div><h3>'+name+'</h3><p class="muted">'+desc+'</p>'+btn('Play','start-game:'+id,'primary')+'</article>').join('')+'</div>'}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function startGame(id){let d=gameDefs.find(g=>g[0]===id);if(!d)return;game={id,round:0,total:d[4]==='match'?6:5,score:0,done:false,petId:pet().id,question:null,phase:'show',input:[],matched:[],flipped:[],cards:[],message:''};if(d[4]==='match')game.cards=shuffle(['❄️','🌲','⭐','🐦','🍄','🌙'].flatMap(x=>[x,x]));nextQuestion();render();$('#gamePanel')?.scrollIntoView({block:'start'})}
+function nextQuestion(){if(!game||game.done)return;let d=gameDefs.find(g=>g[0]===game.id),type=d[4];game.input=[];game.phase='show';game.message='';if(type==='match')return;if(type==='choice'){let choices=['Amber','Blue','Green','Rose'],answer=choose(choices);game.question={prompt:'Select the '+answer.toLowerCase()+' seed.',choices,answer}}
+ if(type==='flight'){let lanes=['Upper canopy','Middle flight path','Lower meadow'],bad=choose(lanes),safe=choose(lanes.filter(x=>x!==bad));game.question={prompt:'Wind gust: '+bad+'. A clear landing perch is in the '+safe.toLowerCase()+'. Choose that lane.',choices:lanes,answer:safe}}
+ if(type==='memory'){let choices=game.id==='music'?['Do','Mi','Sol','La']:['🌰','🍄','🌿','⭐'];let seq=Array.from({length:Math.min(5,3+Math.floor(game.round/2))},()=>choose(choices));game.question={prompt:'Study the sequence, then hide it and repeat.',choices,seq}}
+ if(type==='math'){let a=rand(3,8),b=rand(2,6),answer,prompt;if(game.id==='team'){answer=a;prompt=(a*b)+' berries are shared equally among '+b+' companions. How many each?'}else if(game.id==='builder'){answer=a*b;prompt=b+' habitat plots need '+a+' twigs each. How many twigs total?'}else{answer=a;prompt='A fictional reservoir has '+(a+b)+' units of water. '+b+' units are used. How much remains?'}game.question={prompt,choices:shuffle([...new Set([answer,answer+1,answer+3,Math.max(0,answer-2)])]).map(String),answer:String(answer)}}
+ if(type==='quiz'){let q=quizBank[game.id][game.round%quizBank[game.id].length];game.question={prompt:q[0],choices:shuffle(q.slice(1)),answer:q[1]}}
+ if(type==='sequence'){let a=rand(1,8),diff=rand(2,5),answer=a+diff*3;game.question={prompt:'Continue the pattern: '+[a,a+diff,a+2*diff].join(', ')+', …',choices:shuffle([answer,answer+1,answer+diff,answer-diff]).map(String),answer:String(answer)}}
+}
+function gamePanel(){let g=game,d=gameDefs.find(x=>x[0]===g.id),type=d[4];let content;if(g.done){content='<h3>Well played!</h3><p>Score '+g.score+'/'+g.total+'. Your companion earned '+(g.score*2+5)+' XP, '+(g.score+2)+' seeds and skill progress.</p>'+btn('Play again','start-game:'+g.id,'primary')+' '+btn('Close','close-game')}
+ else if(type==='match'){content='<p>Find all six matching pairs. No penalty for trying.</p><div class="gameoptions" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+g.cards.map((v,i)=>btn(g.matched.includes(i)||g.flipped.includes(i)?v:'✧','flip:'+i,'',g.matched.includes(i)||g.flipped.includes(i)||g.flipped.length===2?'disabled aria-label="'+(g.matched.includes(i)?'Matched':g.flipped.includes(i)?'Revealed':'Hidden')+' card '+(i+1)+'"':'aria-label="Reveal card '+(i+1)+'"')).join('')+'</div><p>'+g.matched.length/2+' / 6 pairs</p>'}
+ else if(type==='memory'){content='<p>'+g.question.prompt+'</p>'+(g.phase==='show'?'<div class="notice" style="font-size:1.5rem;font-weight:bold">'+esc(g.question.seq.join(' · '))+'</div>'+btn('Hide sequence & repeat','memory-hide','primary'):'<p>Your sequence: '+esc(g.input.join(' · ')||'—')+'</p><div class="gameoptions">'+g.question.choices.map((x,i)=>btn(esc(x),'answer:'+i)).join('')+'</div>')}
+ else{content='<h3>'+esc(g.question.prompt)+'</h3><div class="gameoptions">'+g.question.choices.map((x,i)=>btn(esc(x),'answer:'+i,'',g.phase==='feedback'?'disabled':'')).join('')+'</div>'}
+ if(g.phase==='feedback'&&!g.done)content+='<div class="notice" role="status">'+esc(g.message)+'</div>'+btn('Next round','next-round','primary');
+ return '<section class="card" id="gamePanel" style="scroll-margin-top:80px"><div class="minihead"><h2>'+d[2]+' '+d[1]+'</h2><span class="tag">'+(g.done?'Complete':type==='match'?'Match':('Round '+(g.round+1)+' / '+g.total))+'</span></div><div class="gameboard">'+content+'</div>'+(!g.done?btn('End activity','close-game','ghost'):'')+'</section>'}
+function finishGame(){if(game.done)return;game.done=true;let d=gameDefs.find(x=>x[0]===game.id),p=state.pets.find(x=>x.id===game.petId)||pet();mutate(()=>{state.counts.games++;gain(p,game.score*2+5,d[3],game.score+2);state.resources.seeds+=game.score+2;state.resources.food+=2;p.needs.curiosity=clamp(p.needs.curiosity+7);log('Play',p.name+' finished '+d[1]+' with '+game.score+'/'+game.total+'.')},'Activity completed. Rewards earned!')}
+function answer(i){if(!game||game.done||game.phase==='feedback')return;let q=game.question,d=gameDefs.find(x=>x[0]===game.id),v=q?.choices[i];if(v===undefined)return;if(d[4]==='memory'){if(game.phase!=='act')return;game.input.push(v);tone([440,554,659,740][i],.16);if(game.input.length<q.seq.length){render();return}let correct=game.input.every((x,n)=>x===q.seq[n]);if(correct)game.score++;game.message=correct?'Beautifully remembered!':'The sequence was '+q.seq.join(' · ')+'. Every attempt is practice.'}else{let correct=v===q.answer;if(correct)game.score++;game.message=correct?'Correct! Wonderful work.':'The answer is '+q.answer+'. Every attempt helps you learn.';tone(correct?660:440)}game.phase='feedback';render()}
+function nextRound(){if(!game||game.phase!=='feedback')return;game.round++;if(game.round>=game.total){finishGame();return}nextQuestion();render()}
+function flip(i){if(!game||game.id!=='snow'||game.done||game.matched.includes(i)||game.flipped.includes(i)||game.flipped.length===2||!game.cards[i])return;game.flipped.push(i);render();if(game.flipped.length===2){let [a,b]=game.flipped;if(game.cards[a]===game.cards[b]){game.matched.push(a,b);game.flipped=[];game.score++;tone(650);if(game.matched.length===12)finishGame();else render()}else{let g=game;gameTimer=setTimeout(()=>{if(game===g){game.flipped=[];if(route==='games')render()}gameTimer=0},700)}}}
+/* MODULE: Independent expeditions, log and field guide. */
+function adventures(){let a=state.adventure,def=a&&expeditionList.find(x=>x.id===a.id);return heading('Independent adventures','Your companion can explore safely while you are away. The real-world clock is used only for optional expeditions; there is no loss for returning late.')+(a?card('Expedition in progress','<h3>'+def.icon+' '+esc(def.name)+'</h3><p>'+esc(state.pets.find(p=>p.id===a.petId)?.name)+' is exploring. No supplies or creature health are at risk.</p><div id="expeditionClock" class="notice"></div><div class="actions">'+btn('Collect discoveries','collect-trip','primary','id="collectBtn"')+btn('Return early','cancel-trip')+'</div>'):'')+'<div class="section"><h2>Places to discover</h2></div><div class="grid">'+expeditionList.map(e=>'<article class="card"><div class="minihead"><span class="feature-icon">'+e.icon+'</span><span class="tag">'+e.duration+' sec</span></div><h3>'+e.name+'</h3><p>'+e.desc+'</p><p class="small muted">Reward: '+e.reward+' '+e.loot+(e.requires?' · Needs '+known(e.requires).name:'')+'</p>'+btn('Begin expedition','trip:'+e.id,'primary',a||e.requires&&!has(e.requires)?'disabled':'')+'</article>').join('')+'</div>'}
+function guide(){const conditions={aurora:'Winter + 60% biodiversity + winter shelter',mossback:'Pond + forest garden + water quality ≥ 70%',moonpetal:'Treehouse + 70% biodiversity',starwhale:'Observatory + solar workshop',harmony:'Three companions + 80% biodiversity + sanctuary',crystal:'Complete one expedition',storm:'Complete one expedition',solar:'Complete three games',lunar:'Complete three games',mechanical:'Habitat knowledge ≥ 12',cosmic:'Habitat knowledge ≥ 12',aquatic:'Water quality ≥ 75%',luminous:'Water quality ≥ 75%'};return heading('Field guide','An encyclopedia of fictional affinities. Discover rare species by cultivating a supportive environment, not by purchasing random boxes.')+'<div class="grid">'+Object.entries(families).map(([k,f])=>'<article class="card"><div class="minihead"><span class="feature-icon">'+f.icon+'</span><span class="tag">'+(state.discoveries.includes(k)?'Discovered':'Undiscovered')+'</span></div><h3>'+f.name+'</h3><p><span class="colorchip" style="background:'+f.colors[0]+'"></span> <span class="colorchip" style="background:'+f.colors[1]+'"></span> Preferred skill: '+f.skill+'</p><p class="small muted">'+esc(conditions[k]||'Starter affinity')+'</p></article>').join('')+'</div><div class="section"><h2>Learn with Wonderlings</h2></div>'+[
+ ['Biodiversity','Biological diversity includes genetic variation, species diversity and diversity of ecosystems. Habitat quality, connectivity and local conditions influence which species can thrive.'],
+ ['Water and weather','Water changes phase according to temperature and pressure. Evaporation and precipitation influence water availability; actual hydrology is far more complex than the game’s score.'],
+ ['Genetics and evolution','Real evolution occurs across generations via mechanisms such as natural selection, genetic drift and gene flow. A pet changing affinity when it levels up is fantasy, not an example of biological evolution.'],
+ ['Animal behavior','An observation describes what happened; an interpretation proposes why. Avoid assuming human motives or deliberately habituating wild animals.'],
+ ['Astronomy','Auroras arise when charged particles interact with Earth’s upper atmosphere. They are not guaranteed by a particular temperature or season.']
+ ].map(([title,body])=>'<details><summary>'+title+'</summary><p>'+body+'</p></details>').join('')}
+const roles=['Teacher','Gardener','Inventor','Musician','Explorer','Architect','Librarian','Steward','Elder'];
+function society(){let ready=state.pets.filter(p=>p.level>=7);return heading('Little civilization','As your companions mature, they can voluntarily contribute to the world. Roles never replace basic care.')+'<div class="grid two">'+card('Community snapshot','<p><strong>'+state.pets.length+'</strong> companions · <strong>'+state.pets.filter(p=>p.role).length+'</strong> community roles</p>'+meter('Habitat flourishing',state.world.biodiversity)+'<p class="muted">Companions with roles contribute seeds and skill progress when you advance a simulated day. Teachers also support mentoring.</p>'+goBtn('Build community spaces','habitat'))+card('Mentorship','<p>At level 7 a companion can take on a role. Mentoring earns one skill point for a younger companion and 2 XP for the mentor, once per simulated day.</p>'+btn('Hold a mentoring circle','mentor','primary',ready.length&&state.pets.length>1?'':'disabled')+'<p class="small muted">Requires at least two companions and one level-7 mentor.</p>')+'</div><div class="section"><h2>Community members</h2></div><div class="grid">'+state.pets.map(p=>'<article class="card"><canvas class="avatar" data-pet="'+esc(p.id)+'" role="img" aria-label="Portrait of '+esc(p.name)+'"></canvas><h3 style="margin-top:.6rem">'+esc(p.name)+'</h3><p>Lv. '+p.level+' · '+esc(p.role||'Discovering interests')+'</p><label for="role-'+esc(p.id)+'">Community role</label><select id="role-'+esc(p.id)+'" '+(p.level<7?'disabled':'')+'>'+opt([['','No assigned role'],...roles.map(r=>[r,r])],p.role||'')+'</select> '+btn('Assign','role:'+p.id,'',p.level<7?'disabled':'')+'</article>').join('')+'</div>'}
+function steward(){return heading('Stewardship','Optional real-life reflection challenges. No location, photo, identity or proof is required. Completing a quest records your own self-report.')+'<div class="grid">'+quests.map(([id,name,desc])=>'<article class="card"><div class="minihead"><span class="feature-icon">'+(state.quests.includes(id)?'✓':'🌱')+'</span><span class="tag">'+(state.quests.includes(id)?'Recorded':'3 seeds')+'</span></div><h3>'+name+'</h3><p>'+desc+'</p>'+btn(state.quests.includes(id)?'Recorded':'Mark reflection complete','quest:'+id,'primary',state.quests.includes(id)?'disabled':'')+'</article>').join('')+'</div>'+card('Responsible observation','<p>These are educational suggestions, not wildlife handling instructions. Observe wildlife respectfully. Follow local regulations and relevant advice from wildlife organizations; do not feed, touch, pursue, or disturb wildlife merely to complete a quest.</p>')}
+function journal(){return heading('Memory book','Create a record of the moments that made your world yours. You may print this page as a storybook.',btn('Print memory book','print'))+'<div class="grid two">'+card('New memory','<label for="note">Write a reflection or story</label><textarea id="note" maxlength="2000" placeholder="Today, my tiny friend…"></textarea>'+btn('Save memory','note','primary')+'<p class="small muted">Remains in this device’s saved world until you export or share it.</p>')+card('The Wobbles Gazette','<h3>'+esc(state.newsIndex>=0?comedy[state.newsIndex][0]:'The morning edition')+'</h3><p>'+esc(state.newsIndex>=0?comedy[state.newsIndex][1]:'What did your woodland neighbors get up to today?')+'</p>'+btn('Read a new headline','news')+'<p class="small muted">Fictional comedy events. One new headline per simulated reading interval.</p>')+'</div><div class="section"><h2>Adventure & life journal</h2></div>'+card('All memories','<div class="fieldrow"><div><label for="journalFilter">Filter records</label><input id="journalFilter" type="search" placeholder="Try discovery, care, habitat…"></div></div><div id="journalRows">'+timeline(state.journal)+'</div>')+'<div class="section"><h2>Your notes</h2></div>'+card('Personal notes',state.notes.length?state.notes.map(n=>'<div class="item"><div><small>'+esc(fmt(n.time))+'</small><p class="journal">'+esc(n.text)+'</p></div>'+btn('Delete','note-delete:'+n.id,'danger')+'</div>').join(''):'<div class="empty">Write a first note above.</div>')}
+function searchView(){let q=searchTerm.trim().toLowerCase(),rr=routes.filter(r=>r.id!=='search'&&(!q||(r.title+' '+r.summary+' '+r.group).toLowerCase().includes(q))),mem=state.journal.filter(j=>!q||(j.text+' '+j.kind).toLowerCase().includes(q)).slice(0,30),notes=state.notes.filter(j=>!q||j.text.toLowerCase().includes(q)).slice(0,20);return heading('Search the world',q?'Results for “'+esc(searchTerm)+'”':'Find modules and memories.')+card('Modules ('+rr.length+')','<div class="results">'+rr.map(r=>btn(r.icon+' <strong>'+esc(r.title)+'</strong> · '+esc(r.summary),'go:'+r.id)).join('')+'</div>')+card('Memories ('+mem.length+')',timeline(mem),'stack')+card('Notes ('+notes.length+')',timeline(notes),'stack')}
+/* MODULE: Explicit peer playdates. Manual WebRTC descriptions; no server/discovery.
+   Host-only ICE by default. Optional public STUN can disclose connection metadata. */
+let incoming=[],seenGifts=new Set(),signalOutput='',peerStatus='Not connected';
+function friends(){return heading('Playdates & seed exchanges','Connect directly to a trusted friend. No public room, account, cloud save or automatic sharing.')+card('Direct peer connection','<p><strong id="peerStatus">'+esc(peerStatus)+'</strong></p><p class="small muted">Manual signaling: copy the full offer to your friend using a channel you trust; your friend pastes it and creates an answer, then you paste their answer. A connection is possible on compatible networks; different NATs may prevent it. No TURN relay is configured.</p><label class="check"><input id="stunOpt" type="checkbox"> Allow a public Google STUN lookup (optional, reveals connection metadata to provider)</label><div class="actions">'+btn('Create offer','rtc-offer','primary')+btn('Create answer from pasted offer','rtc-answer')+btn('Apply pasted answer','rtc-apply')+btn('Disconnect','rtc-close')+'</div><label for="signalIn">Paste offer or answer</label><textarea id="signalIn" spellcheck="false" maxlength="100000" placeholder="Paste signaling JSON here"></textarea><label for="signalOut">Your signaling JSON</label><textarea id="signalOut" readonly spellcheck="false">'+esc(signalOutput)+'</textarea>'+btn('Copy signaling JSON','rtc-copy')+'<div class="notice">Only your companion’s name and affinity, playdate invitations and voluntarily sent gifts are exchanged. Connection descriptions may contain network addresses. No world files or messages are sent automatically.</div><div class="actions">'+btn('Invite playdate','rtc-play')+btn('Send 2 seeds','rtc-gift')+'</div>')+'<div class="section"><h2>Incoming invitations</h2></div>'+card('Consent inbox',incoming.length?incoming.map((m,i)=>'<div class="item"><div><strong>'+esc(m.type==='gift'?'Seed gift':'Playdate invitation')+'</strong><p>'+esc(m.name)+' · '+esc(families[m.family].name)+'</p></div><div class="actions">'+btn('Accept','accept-peer:'+i,'primary')+btn('Decline','decline-peer:'+i)+'</div></div>').join(''):'<p class="muted">Nothing waiting. Invitations never auto-accept.</p>')+'<div class="section"><h2>Friends</h2></div>'+card('Friendship book',state.friends.length?state.friends.map(f=>'<div class="item"><div><strong>'+families[f.family].icon+' '+esc(f.name)+'</strong><p class="small muted">Met '+esc(fmt(f.time))+'</p></div></div>').join(''):'<p class="muted">Make a playdate to record your first friendship.</p>')}
+function peerNote(s){peerStatus=s;if($('#peerStatus'))$('#peerStatus').textContent=s}
+function closePeer(){rtcToken++;try{channel?.close();peer?.close()}catch{}peer=null;channel=null;rtcRole=null;signalOutput='';peerNote('Not connected')}
+function wireChannel(ch){channel=ch;ch.onopen=()=>peerNote('Connected · direct data channel');ch.onclose=()=>peerNote('Data channel closed');ch.onerror=()=>peerNote('Data channel error');ch.onmessage=e=>{try{if(typeof e.data!=='string'||e.data.length>3000)return;let m=JSON.parse(e.data);if(m.v!==1||!['play','gift'].includes(m.type)||typeof m.id!=='string'||m.id.length>100||typeof m.name!=='string'||!Object.hasOwn(families,m.family)||seenGifts.has(m.id)||incoming.length>=30||seenGifts.size>=1000)return;seenGifts.add(m.id);incoming.push({id:m.id,type:m.type,name:m.name.slice(0,32),family:m.family});if(route==='friends')render();toast('A friend sent an invitation. Review it in Playdates.')}catch{}}}
+function getPeer(stun){if(!netAllowed)throw Error('Online integrations are disabled.');if(!window.RTCPeerConnection)throw Error('WebRTC unavailable.');closePeer();if(stun&&!confirm('Allow public STUN traffic to Google?'))throw Error('STUN declined');const p=new RTCPeerConnection({iceServers:stun?[{urls:'stun:stun.l.google.com:19302'}]:[]});peer=p;p.ondatachannel=e=>wireChannel(e.channel);p.onconnectionstatechange=()=>{if(peer===p)peerNote('Peer: '+p.connectionState)};return p}
+function waitIce(p){return new Promise(res=>{if(p.iceGatheringState==='complete')return res();const listener=()=>{if(p.iceGatheringState==='complete'){clearTimeout(timer);p.removeEventListener('icegatheringstatechange',listener);res()}};const timer=setTimeout(()=>{p.removeEventListener('icegatheringstatechange',listener);res()},8000);p.addEventListener('icegatheringstatechange',listener)})}
+function readSignal(type){let str=$('#signalIn').value;if(str.length>100000)throw Error('Signaling data too large');let v=JSON.parse(str);if(v.type!==type||typeof v.sdp!=='string'||v.sdp.length>95000)throw Error('Invalid '+type);return {type:v.type,sdp:v.sdp}}
+async function signal(action){try{let stanza=$('#stunOpt')?.checked;let supplied=action==='answer'?readSignal('offer'):action==='apply'?readSignal('answer'):null;if(action==='apply'){if(!peer||rtcRole!=='offer')throw Error('Create an offer first.');await peer.setRemoteDescription(supplied);peerNote('Answer applied; connecting…');return}let p=getPeer(stanza),token=rtcToken;rtcRole=action;peerNote('Gathering connection information…');if(action==='offer'){wireChannel(p.createDataChannel('wonderlings-v1'));await p.setLocalDescription(await p.createOffer())}else{await p.setRemoteDescription(supplied);await p.setLocalDescription(await p.createAnswer())}await waitIce(p);if(token!==rtcToken||p!==peer)return;signalOutput=JSON.stringify(p.localDescription.toJSON());if($('#signalOut'))$('#signalOut').value=signalOutput;peerNote('Ready to copy '+p.localDescription.type+' · '+p.iceGatheringState)}catch(e){toast('Connection: '+e.message);peerNote('Connection step failed')}}
+function sendPeer(type){if(channel?.readyState!=='open'){toast('Connect to a peer first.');return}if(type==='gift'&&state.resources.seeds<2){toast('Not enough seeds.');return}if(type==='gift'&&!confirm('Send 2 seeds to the connected player? A declined gift is not refunded.'))return;try{channel.send(JSON.stringify({v:1,type,id:uid(),name:pet().name,family:pet().family}));if(type==='gift')mutate(()=>{state.resources.seeds-=2;log('Friendship','Sent two seeds to a peer.')},'Seed gift sent.');else toast('Playdate invitation sent.')}catch(e){toast('Could not send: '+e.message)}}
+async function copyText(str){if(!str){toast('Nothing to copy yet.');return}try{await navigator.clipboard.writeText(str);toast('Copied.')}catch{let e=$('#signalOut')||$('#forecastOutput');if(e?.select){e.select();toast('Text selected. Use your device’s copy command.')}else toast('Clipboard unavailable.')}}
+/* MODULE: Science lab — equivalent CPU and WebGPU moisture simulation.
+   Simple discrete diffusion, precipitation and evaporation; no real ecology claims. */
+let forecastResult='',gpuStatus='Not tested';
+function lab(){return heading('Science lab','Explore illustrative ecosystem models and optional local language models. The game never depends on experimental capabilities.')+'<div class="grid two">'+card('Moisture forecast','<p>Simulate 64 virtual soil cells over one step. Neighbors exchange moisture, precipitation adds water, and evaporation removes it.</p><p class="readout">m′ = clamp(m + 0.18(L − 2m + R) + rain − evaporation, 0, 100)</p><label for="rainInput">Virtual precipitation (units)</label><input id="rainInput" type="number" min="0" max="30" value="5"><label for="evapInput">Virtual evaporation (units)</label><input id="evapInput" type="number" min="0" max="20" value="4"><div class="actions" style="margin-top:.75rem">'+btn('Run CPU forecast','forecast-cpu','primary')+btn('Try WebGPU','forecast-gpu')+'</div><div class="notice" id="forecastOutput" role="status">'+esc(forecastResult||'Run a forecast to see the predicted model mean and range.')+'</div><p class="small muted" id="gpuStatus">WebGPU: '+esc(gpuStatus)+'</p><details><summary>Model limits</summary><p>One-dimensional periodic cell grid and normalized moisture units. This is a toy numerical model for learning and testing computation, not a weather prediction or soil management recommendation. Both compute paths use the same initial cells.</p></details>')+card('Optional local AI companion','<p>The default conversation is a scripted personality engine. WebLLM can optionally generate fictional dialogue on compatible hardware.</p><p class="small muted">Requires HTTPS or a browser-supported local context, WebGPU, an online library/model download (potentially hundreds of MB or more), and enough RAM/VRAM. Model licensing varies. AI outputs are fictional and can be inaccurate. No cloud inference is configured.</p><div class="actions">'+btn('Load model catalog (online)','ai-catalog')+btn('Unload model','ai-unload')+'</div><label for="modelSelect">Model</label><select id="modelSelect" '+(!aiModule?'disabled':'')+'>'+opt(aiModule?modelChoices():[['','Load catalog first']],'')+'</select><div class="actions" style="margin-top:.6rem">'+btn('Load selected model','ai-load','primary',aiModule?'':'disabled')+'</div><p class="small muted" id="aiStatus" role="status">'+esc(aiStatus)+'</p><label for="aiPrompt">Say something to '+esc(pet().name)+'</label><input id="aiPrompt" maxlength="300" placeholder="What did you discover today?"><div class="actions" style="margin-top:.6rem">'+btn('Scripted reply','scripted')+btn('Generate AI reply','ai-reply','primary',aiEngine?'':'disabled')+'</div><div class="notice journal" id="aiReply" role="status">No message yet.</div>')+'</div>'}
+function forecastInputs(){let r=num($('#rainInput').value,5,0,30),e=num($('#evapInput').value,4,0,20),rng=seeded(state.worldId+'soil'),cells=Float32Array.from({length:64},()=>clamp(state.world.moisture+(rng()-.5)*24));return {r,e,cells}}
+function cpuForecast({r,e,cells}){return Array.from(cells,(m,i)=>clamp(m+.18*(cells[(i+63)%64]-2*m+cells[(i+1)%64])+r-e))}
+function describeForecast(a,label){let mean=a.reduce((x,y)=>x+y,0)/a.length;forecastResult=label+' · mean '+mean.toFixed(2)+' · min '+Math.min(...a).toFixed(2)+' · max '+Math.max(...a).toFixed(2)+' moisture units. Preview only.';if($('#forecastOutput'))$('#forecastOutput').textContent=forecastResult;$('#gpuStatus')?.replaceChildren('WebGPU: '+gpuStatus)}
+async function gpuForecast(){let data=forecastInputs(),device,buffers=[];gpuStatus='Initializing';$('#gpuStatus')?.replaceChildren('WebGPU: '+gpuStatus);try{if(!navigator.gpu)throw Error('API unavailable');let adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error('No adapter');device=await adapter.requestDevice();device.pushErrorScope('validation');let ib=device.createBuffer({size:256,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST}),ob=device.createBuffer({size:256,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC}),pb=device.createBuffer({size:8,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST}),rb=device.createBuffer({size:256,usage:GPUBufferUsage.MAP_READ|GPUBufferUsage.COPY_DST});buffers=[ib,ob,pb,rb];device.queue.writeBuffer(ib,0,data.cells);device.queue.writeBuffer(pb,0,new Float32Array([data.r,data.e]));let shader=device.createShaderModule({code:`@group(0) @binding(0) var<storage,read> s:array<f32>; @group(0) @binding(1) var<storage,read_write> out:array<f32>; @group(0) @binding(2) var<storage,read> p:array<f32>; @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let i=id.x;if(i<64u){let m=s[i];out[i]=clamp(m+0.18*(s[(i+63u)%64u]-2.0*m+s[(i+1u)%64u])+p[0]-p[1],0.0,100.0);}}`});let pipe=await device.createComputePipelineAsync({layout:'auto',compute:{module:shader,entryPoint:'main'}}),group=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:ib}},{binding:1,resource:{buffer:ob}},{binding:2,resource:{buffer:pb}}]});let enc=device.createCommandEncoder(),pass=enc.beginComputePass();pass.setPipeline(pipe);pass.setBindGroup(0,group);pass.dispatchWorkgroups(1);pass.end();enc.copyBufferToBuffer(ob,0,rb,0,256);device.queue.submit([enc.finish()]);let err=await device.popErrorScope();if(err)throw err;await rb.mapAsync(GPUMapMode.READ);let res=Array.from(new Float32Array(rb.getMappedRange().slice(0)));rb.unmap();let cpu=cpuForecast(data),diff=Math.max(...res.map((x,i)=>Math.abs(x-cpu[i])));if(!Number.isFinite(diff)||diff>.001)throw Error('CPU/GPU verification mismatch');gpuStatus='Verified; maximum CPU difference '+diff.toExponential(2);describeForecast(res,'WebGPU forecast')}catch(e){gpuStatus='CPU fallback: '+e.message;describeForecast(cpuForecast(data),'CPU fallback forecast')}finally{for(const b of buffers)b.destroy();device?.destroy()}}
+function modelChoices(){let models=aiModule?.prebuiltAppConfig?.model_list||[];let sm=models.filter(m=>/SmolLM2|Qwen2.5-0.5B|Llama-3.2-1B/i.test(m.model_id));return (sm.length?sm:models).slice(0,30).map(m=>[m.model_id,m.model_id])}
+function setAI(s){aiStatus=s;$('#aiStatus')?.replaceChildren(s)}
+async function aiCatalog(){if(aiBusy)return;if(!netAllowed||!navigator.onLine||!navigator.gpu){setAI('Online access and WebGPU are required; use scripted replies.');return}if(!confirm('Download the WebLLM runtime module from esm.sh? This contacts an external CDN. No model weights will load yet.'))return;aiBusy=true;setAI('Loading runtime…');try{aiModule=await import('https://esm.sh/@mlc-ai/web-llm@0.2.89');setAI('Runtime available. Choose a model.');render()}catch(e){setAI('Runtime unavailable: '+e.message);toast('Scripted companion remains available.')}finally{aiBusy=false}}
+async function aiLoad(){if(aiBusy||!aiModule||!netAllowed||!navigator.onLine)return;let model=$('#modelSelect')?.value;if(!model||!modelChoices().some(([id])=>id===model))return;if(!confirm('Load '+model+'? This may download large model weights from external model hosts and use substantial memory. Review the model license before redistribution.'))return;aiBusy=true;try{if(aiEngine)await aiEngine.unload();aiEngine=null;setAI('Loading '+model+'…');aiEngine=await aiModule.CreateMLCEngine(model,{initProgressCallback:r=>setAI(String(r.text||'Loading…').slice(0,180))});setAI('Model ready · inference is local.');render()}catch(e){setAI('Model failed: '+e.message);toast('Scripted dialogue remains available.')}finally{aiBusy=false}}
+async function aiReply(){if(aiBusy||!aiEngine)return;let text=$('#aiPrompt')?.value.trim(),el=$('#aiReply');if(!text){toast('Enter a message first.');return}aiBusy=true;el.textContent='Thinking…';try{let p=pet(),r=await aiEngine.chat.completions.create({messages:[{role:'system',content:'You roleplay an imaginary creature named '+p.name+'. Affinity: '+families[p.family].name+'. Friendly, short, whimsical. Remain clearly fictional; avoid advice about real-world safety or health.'},{role:'user',content:text}],temperature:.7,max_tokens:100});let out=r.choices?.[0]?.message?.content||'No reply generated.';if(el.isConnected)el.textContent='Fictional AI reply: '+String(out).slice(0,1200)}catch(e){if(el.isConnected)el.textContent='Unavailable: '+e.message}finally{aiBusy=false}}
+/* MODULE: Portable data, integrity, validated imports, separate creature recipes.
+   A checksum detects accidental differences, not authorship or legitimacy. */
+function settings(){return heading('Settings & backup','Control your own world, your display and its data. Nothing automatically syncs across devices.')+'<div class="grid two">'+card('Display & experience','<label for="worldName">World name</label><input id="worldName" maxlength="40" value="'+esc(state.name)+'"> '+btn('Rename world','rename-world')+Object.entries({motion:'Animated world',hud:'Progress HUD',stars:'Constellation background',sound:'Gentle synthesized sounds',zen:'Zen view (hide care HUD)'}).map(([k,label])=>'<label class="check"><input type="checkbox" data-pref="'+k+'" '+(state.prefs[k]?'checked':'')+'> '+esc(label)+'</label>').join('')+'<label class="check"><input id="netAllowed" type="checkbox" '+(netAllowed?'checked':'')+'> Allow optional online services this session</label><p class="small muted">Disabling services closes peer connections and prevents new weather and model downloads. Already-started requests may finish; unload AI separately.</p>'+btn('Toggle light / dark','theme')+' '+btn('Print current screen','print'))+card('Local data','<p><strong>Storage:</strong> <span>'+esc(storage)+'</span></p><p>All main gameplay works without an account or network. Standalone HTML reopens directly; no service worker or cross-device sync.</p><p class="small muted">Schema v1 · '+state.pets.length+' pets · '+state.journal.length+' memories · '+state.notes.length+' notes. Back up before clearing browser data.</p><div class="actions">'+btn('Export world JSON','world-export','primary')+btn('Export storybook HTML','story-export')+'</div><hr class="hr"><label for="worldImport">Import world backup (replaces current world)</label><input id="worldImport" type="file" accept=".json,application/json">'+btn('Validate & import','world-import')+'<details><summary>Recovery & selective reset</summary><p>Export first. If concurrent saves are detected, saving pauses instead of silently overwriting the other tab. Close other tabs and reload to read the stored revision, or intentionally import your backup.</p><div class="actions">'+btn('Reload saved world','reload-save')+btn('Clear personal notes','clear-notes','danger')+btn('Reset entire world','reset','danger')+'</div></details>')+'</div>'+card('Capabilities','<div class="tablewrap"><table><thead><tr><th>Feature</th><th>Current availability</th></tr></thead><tbody>'+[['Canvas 2D','Core renderer'],['IndexedDB',db?'Available':'Fallback / unavailable'],['WebGPU',navigator.gpu?'API detected; run test in lab':'Unavailable; CPU model'],['WebRTC',window.RTCPeerConnection?'API detected; manual signaling':'Unavailable'],['Web Crypto',crypto?.subtle?'SHA-256 available':'Checksum unavailable in this context'],['Language','English; language dictionary expansion planned'],['Offline','Core file self-contained; online services not guaranteed offline']].map(([k,v])=>'<tr><th scope="row">'+k+'</th><td>'+v+'</td></tr>').join('')+'</tbody></table></div>','stack')}
+function about(){return heading('About Wonderlings','A little world where every small life matters.')+card('How to play','<p>Care for a creature, play mini-games, collect seeds, build a habitat, explore and hatch new species. Growth and discovery are self-paced. Creatures remain safe during absences. The game is original and does not reproduce the artwork, characters or levels of another virtual-pet game.</p><details open><summary>Offline & online behavior</summary><p>This file contains all core art, content and logic. Opening it on a device does not automatically access the network. Weather, WebRTC, and WebLLM are explicit opt-in operations. Hosted deployment can use a normal HTTPS static server; no service worker is distributed because standalone file mode is the primary target.</p></details><details><summary>Simulation and education</summary><p>All needs and ecological scores are fictional abstractions. Real scientific concepts are distinguished from fantasy in the Field Guide. The moisture model is a mathematically simple educational sandbox, not a calibrated forecast.</p></details><details><summary>Zero-harm & anti-inversion</summary><p>No death from absence, forced competition, gambling, real-money economy, hidden analytics, location tracking, dark patterns, coercive streaks, or automatic sharing. The player can return at any time. Peer interactions require explicit acceptance.</p></details>')+card('Credits & attributions','<p>Original concept and implementation: Foster + Navi / Planetary Restoration Archive. This file uses independently written code and generated Canvas drawings.</p><ul><li><a target="_blank" rel="noopener noreferrer" href="https://regenerative-architect.github.io/ai_features_atlas/">AI Web Features Atlas</a> — conceptual inspiration for accessible controls, local-first design and progressive browser capabilities.</li><li><a target="_blank" rel="noopener noreferrer" href="https://regenerative-architect.github.io/feature_fusion_foundry/">Feature Fusion Foundry</a> — capability composition: IndexedDB, validation, snapshot exports, WebGPU compute fallback, WebRTC data channels, optional WebLLM and local-only mode. No source code copied.</li><li><a target="_blank" rel="noopener noreferrer" href="https://open-meteo.com/en/docs">Open-Meteo</a> — optional weather snapshot; weather data subject to provider terms and attribution requirements.</li><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/mlc-ai/web-llm">WebLLM</a> — optional external Apache-2.0 runtime; model weights have their own licenses.</li><li>Native platform Unicode emoji are furnished by the user’s OS. No externally downloaded game artwork or music.</li></ul><p>Suggested repository license for original code: MIT. No license is imposed here without owner approval. The game title is a working title; trademark clearance has not been performed.</p>','stack')+card('Module map','<div class="tablewrap"><table><thead><tr><th>Route</th><th>Capability</th></tr></thead><tbody>'+routes.filter(x=>x.id!=='search').map(r=>'<tr><th><a href="#'+r.id+'">'+r.title+'</a></th><td>'+r.summary+'</td></tr>').join('')+'</tbody></table></div>','stack')}
+async function sha256(str){if(!crypto?.subtle)return null;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function download(name,content,type='application/json'){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2500)}
+async function exportWorld(){let data=structuredClone(state),hash=await sha256(JSON.stringify(data)).catch(()=>null);download('wonderlings-world-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'wonderlings-world',schema:1,checksum:hash?{algorithm:'SHA-256',value:hash}:null,data},null,2));toast('World backup exported.')}
+function recipe(p){return {format:'wonderlings-creature',schema:1,name:p.name,family:p.family,seed:p.seed,style:{...p.style}}}
+function exportPet(p){download('wonderlings-creature-'+p.id.slice(0,8)+'.json',JSON.stringify(recipe(p),null,2));toast('Creature recipe exported.')}
+function exportStory(){let html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(state.name)+' — Wonderlings storybook</title><style>body{max-width:750px;margin:40px auto;padding:20px;font:18px/1.6 Georgia,serif;color:#20372f;background:#fffefa}h1{font-size:2.5rem}li{margin:1rem 0;break-inside:avoid}time{font-size:.8rem;color:#626d64}.journal{white-space:pre-wrap}@media print{body{margin:0}}</style><h1>'+esc(state.name)+' — A book of wonders</h1><p>Foster + Navi · Fictional companion memories</p><h2>Our companions</h2><ul>'+state.pets.map(p=>'<li>'+esc(p.name)+' — '+esc(families[p.family].name)+', level '+p.level+'</li>').join('')+'</ul><h2>Memories</h2>'+timeline([...state.journal].reverse())+'<h2>Personal notes</h2>'+timeline([...state.notes].reverse());download('wonderlings-storybook.html',html,'text/html');toast('Printable storybook exported.')}
+async function parseFile(input,max){let f=input.files?.[0];if(!f)throw Error('Choose a JSON file first.');if(f.size>max)throw Error('File too large.');return JSON.parse(await f.text())}
+async function importWorld(){try{let r=await parseFile($('#worldImport'),4*1024*1024),raw=r.data||r;if(r.checksum){if(r.checksum.algorithm!=='SHA-256'||typeof r.checksum.value!=='string')throw Error('Unknown checksum format');let actual=await sha256(JSON.stringify(raw));if(!actual)throw Error('Checksum cannot be verified in this browser context. Open in a secure context.');if(actual!==r.checksum.value)throw Error('Checksum mismatch; backup was changed or is corrupt.')}let s=validate(raw);if(!confirm('Replace your current world with '+s.name+'? Export your current world first if needed.'))return;await replaceWorld(s);toast('World imported.')}catch(e){toast('Import rejected: '+e.message)}}
+async function replaceWorld(s){clearTimeout(persistTimer);await saveChain;try{if(db){await new Promise((res,rej)=>{let tx=db.transaction('world','readwrite');tx.objectStore('world').put(s,'active');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}else localStorage.setItem('wonderlings.v1',JSON.stringify(s));state=s;storageBlocked=false;storage=db?'IndexedDB · saved locally':'Local storage · saved';game=null;incoming=[];closePeer();catchup();applyPrefs();save();navigate('home')}catch(e){toast('Replacement failed; existing world remains: '+e.message)}}
+async function importRecipe(){try{let r=await parseFile($('#recipeFile'),30000);if(r.format!=='wonderlings-creature'||r.schema!==1||!Object.hasOwn(families,r.family)||typeof r.seed!=='string')throw Error('Invalid creature recipe.');if(!state.discoveries.includes(r.family))throw Error('Discover this affinity in your world first.');let p=sanitizeCreature(r);$('#cName').value=p.name;$('#cSeed').value=p.seed;$('#cFamily').value=p.family;for(let k of ['Color','Belly','Ears','Wings','Tail','Eyes','Pattern'])$('#c'+k).value=p.style[k.toLowerCase()];drawPreview();toast('Recipe loaded into preview.')}catch(e){toast('Recipe not loaded: '+e.message)}}
+/* APPLICATION CONTROLLER. Dispatch only known actions, never evaluate imported text. */
+function hatch(p){if(state.pets.length>=24){toast('The sanctuary has reached its 24-companion limit.');return}if(state.resources.seeds<8){toast('You need 8 seeds. Harvest or play to earn them.');return}mutate(()=>{state.resources.seeds-=8;state.pets.push(p);state.active=p.id;log('Hatching',p.name+' hatched! A new '+families[p.family].name+' companion joined the world.');lastSpeech='Hello, world!'},'A new little wonder!');navigate('nursery')}
+function updateDynamic(){let a=state.adventure,e=$('#expeditionClock'),c=$('#collectBtn');if(a&&e){let s=Math.max(0,Math.ceil((a.ends-Date.now())/1000));e.textContent=s?'Returning in '+s+' seconds':'Your companion is home with discoveries!';if(c)c.disabled=s>0}let h=$('#harvestTime');if(h){let s=Math.max(0,Math.ceil((state.lastHarvest+15000-Date.now())/1000));h.textContent=s?'Harvest ready in '+s+' seconds.':'Harvest ready. Replenishes every 15 seconds.'}}
+let mentorDay=-1;
+async function dispatch(action){let [a,...rest]=action.split(':'),v=rest.join(':');switch(a){
+ case 'go':navigate(v);break;case 'close-drawer':closeDrawer(true);break;
+ case 'theme':mutate(()=>{state.prefs.theme=state.prefs.theme==='light'?'dark':'light'},null,false);applyPrefs();break;
+ case 'zen':mutate(()=>{state.prefs.zen=!state.prefs.zen});break;
+ case 'care':doCare(v);break;
+ case 'select':if(state.pets.some(p=>p.id===v))mutate(()=>{state.active=v;lastSpeech='Hello again!' },'Active companion selected.');break;
+ case 'hatch':{let f=$('#hatchFamily').value;if(state.discoveries.includes(f))hatch(creature($('#hatchName').value.trim()||choose(['Pip','Willow','Pebble','Mochi','Sprig','Bramble']),f));break}
+ case 'custom-hatch':if(preview&&state.discoveries.includes(preview.family))hatch(preview);break;
+ case 'hybrid':{let p=pet(),f=$('#hybrid').value;if(p.level<3||!state.discoveries.includes(f)||f===p.family||state.resources.crystals<3){toast('Requires level 3, a discovered secondary affinity and 3 crystals.');break}if(p.secondary===f){toast('That hybrid affinity is already active.');break}mutate(()=>{state.resources.crystals-=3;p.secondary=f;p.style.belly=families[f].colors[1];log('Evolution',p.name+' developed a '+families[f].name+' hybrid affinity.')},'Hybrid evolution discovered.');break}
+ case 'random-seed':$('#cSeed').value=uid().slice(0,16);drawPreview();break;case 'recipe-export':if(preview)exportPet(preview);break;case 'pet-export':{let p=state.pets.find(x=>x.id===v);if(p)exportPet(p);break}case 'recipe-import':await importRecipe();break;
+ case 'plot':$('#plotSelect').value=v;$('#buildingSelect').focus();break;case 'building':$('#buildingSelect').value=v;$('#plotSelect').focus();$('#plotSelect').scrollIntoView({block:'center'});break;
+ case 'build':{let i=Number($('#plotSelect').value),b=known($('#buildingSelect').value);if(!b||!Number.isInteger(i)||i<0||i>=9)return;if(state.world.plots[i]){toast('Choose an empty plot or remove its current building first.');break}if(state.resources.seeds<b.cost){toast('Not enough seeds yet.');break}mutate(()=>{state.resources.seeds-=b.cost;state.world.plots[i]=b.id;state.world.biodiversity=clamp(state.world.biodiversity+b.eco);state.world.water=clamp(state.world.water+(b.water||0));state.counts.builds++;gain(pet(),5,'Engineering',2);log('Habitat','Built '+b.name+'.')},'Habitat built.');break}
+ case 'remove':{let i=Number(v),b=known(state.world.plots[i]);if(!b||!confirm('Remove '+b.name+'? Seeds are not refunded.'))break;mutate(()=>{state.world.plots[i]=null;state.world.biodiversity=clamp(state.world.biodiversity-b.eco);log('Habitat','Removed '+b.name+'.')},'Plot cleared.');break}
+ case 'harvest':if(Date.now()-state.lastHarvest<15000){toast('The garden is resting. Harvest again shortly.');break}mutate(()=>{let t=totals();state.resources.food+=Math.max(2,t.food);state.resources.seeds+=3+Math.floor(t.eco/10);state.lastHarvest=Date.now();state.counts.harvests++;gain(pet(),2,'Ecology',1);log('Harvest','Collected food and seeds from the habitat.')},'Harvest gathered.');break;
+ case 'water':if(state.world.moisture>=100&&state.world.water>=100){toast('The model is already fully watered.');break}mutate(()=>{state.world.water=clamp(state.world.water+8);state.world.moisture=clamp(state.world.moisture+12);log('Habitat','Tended water and soil moisture.')},'Water tended.');break;
+ case 'day':mutate(advanceDay,'A new simulated day begins.');break;
+ case 'climate':{let val=$('#temp').value;if(!val.trim()||!Number.isFinite(Number(val))||Number(val)<-60||Number(val)>60){toast('Enter a temperature between −60 and 60°C.');break}mutate(()=>{state.world.season=$('#season').value;state.world.weather=$('#weather').value;state.world.temp=Number(val);state.world.weatherSource='Fictional climate';state.world.weatherAt=Date.now()},'Climate updated.');break}
+ case 'weather-fetch':await fetchWeather();break;
+ case 'start-game':startGame(v);break;case 'close-game':if(gameTimer)clearTimeout(gameTimer);gameTimer=0;game=null;render();break;
+ case 'answer':answer(Number(v));break;case 'next-round':nextRound();break;case 'memory-hide':if(game&&!game.done){game.phase='act';render()}break;case 'flip':flip(Number(v));break;
+ case 'trip':{let e=expeditionList.find(x=>x.id===v);if(!e||state.adventure||e.requires&&!has(e.requires)){toast('Expedition unavailable.');break}mutate(()=>{let n=Date.now();state.adventure={id:e.id,petId:pet().id,started:n,ends:n+e.duration*1000};log('Expedition',pet().name+' left for '+e.name+'.')},'A little adventure begins.');break}
+ case 'collect-trip':{let trip=state.adventure;if(!trip||Date.now()<trip.ends)return;let e=expeditionList.find(x=>x.id===trip.id);mutate(()=>{let p=state.pets.find(x=>x.id===trip.petId)||pet();state.resources[e.loot]+=e.reward;state.counts.trips++;gain(p,12,'Nature',5);p.needs.curiosity=clamp(p.needs.curiosity+15);log('Discovery',p.name+' returned from '+e.name+' with '+e.reward+' '+e.loot+' and '+choose(['an unusually beautiful leaf','a new favorite story','a very important pebble','a sketch of a mysterious flower'])+'.');state.adventure=null},'Discoveries collected.');break}
+ case 'cancel-trip':if(state.adventure&&confirm('Return your companion safely without the expedition reward?'))mutate(()=>{state.adventure=null;log('Expedition','Companion returned early, safe and sound.')},'Companion returned.');break;
+ case 'role':{let p=state.pets.find(x=>x.id===v),role=document.getElementById('role-'+v)?.value;if(p?.level>=7&&(roles.includes(role)||role===''))mutate(()=>{p.role=role||null;log('Society',p.name+(role?' chose a new role: '+role+'.':' returned to exploring interests.'))},'Role updated.');break}
+ case 'mentor':{let p=state.pets.filter(x=>x.level>=7).sort((a,b)=>b.level-a.level)[0],q=state.pets.filter(x=>x.id!==p?.id).sort((a,b)=>a.level-b.level)[0];if(!p||!q||state.lastMentorDay===state.world.day||state.journal.some(j=>j.kind==='Mentorship'&&j.text.startsWith('Day '+state.world.day+':'))){toast('Mentoring is not available again until the next simulated day.');break}mutate(()=>{state.lastMentorDay=state.world.day;gain(p,2,'Teamwork',1);gain(q,3,'Teamwork',1);log('Mentorship','Day '+state.world.day+': '+p.name+' mentored '+q.name+'.')},'Mentoring circle complete.');break}
+ case 'quest':if(quests.some(q=>q[0]===v)&&!state.quests.includes(v))mutate(()=>{state.quests.push(v);state.resources.seeds+=3;log('Stewardship','Self-reported reflection: '+quests.find(q=>q[0]===v)[1]+'.')},'Reflection recorded.');break;
+ case 'news':if(Date.now()-state.lastNews<3000){toast('The Gazette is preparing a new edition.');break}mutate(()=>{state.newsIndex=(state.newsIndex+1)%comedy.length;state.lastNews=Date.now();log('Gazette',comedy[state.newsIndex][1]);lastSpeech='Extra! Extra! Read the garden news!'},'A new edition of the Gazette is ready.');break;
+ case 'note':{let text=$('#note').value.trim();if(!text){toast('Write a little memory first.');break}mutate(()=>{state.notes.unshift({id:uid(),time:Date.now(),text:text.slice(0,2000)});state.notes.length=Math.min(150,state.notes.length)},'Memory saved.');break}
+ case 'note-delete':if(confirm('Delete this personal note?'))mutate(()=>{state.notes=state.notes.filter(n=>n.id!==v)},'Note deleted.');break;
+ case 'print':window.print();break;
+ case 'rtc-offer':await signal('offer');break;case 'rtc-answer':await signal('answer');break;case 'rtc-apply':await signal('apply');break;case 'rtc-close':closePeer();render();break;case 'rtc-copy':await copyText(signalOutput);break;
+ case 'rtc-play':sendPeer('play');break;case 'rtc-gift':sendPeer('gift');break;
+ case 'accept-peer':case 'decline-peer':{let idx=Number(v),m=incoming[idx];if(!m)return;incoming.splice(idx,1);if(a==='decline-peer'){render();toast('Invitation declined.');break}mutate(()=>{if(m.type==='gift'){state.resources.seeds+=2;log('Friendship','Received a seed gift from '+m.name+'.')}else{state.friends.unshift({name:m.name,family:m.family,time:Date.now()});state.friends.length=Math.min(50,state.friends.length);pet().needs.social=clamp(pet().needs.social+18);gain(pet(),4,'Diplomacy',2);log('Friendship',pet().name+' enjoyed a playdate with '+m.name+'.')}},'Invitation accepted.');break}
+ case 'forecast-cpu':describeForecast(cpuForecast(forecastInputs()),'CPU forecast');break;case 'forecast-gpu':await gpuForecast();break;
+ case 'ai-catalog':await aiCatalog();break;case 'ai-load':await aiLoad();break;case 'ai-reply':await aiReply();break;case 'ai-unload':if(aiBusy){toast('Wait for the current AI operation.');break}try{await aiEngine?.unload();aiEngine=null;setAI('Model unloaded.');render()}catch(e){setAI(e.message)}break;
+ case 'scripted':{let el=$('#aiReply'),s=$('#aiPrompt').value.trim();el.textContent=pet().name+': “'+(s?choose(phrases):'I’m happy to keep you company.')+'” (scripted)';tone();break}
+ case 'rename-world':{let n=$('#worldName').value.trim();if(!n){toast('Enter a world name.');break}mutate(()=>{state.name=n.slice(0,40)},'World renamed.');break}
+ case 'world-export':await exportWorld();break;case 'story-export':exportStory();break;case 'world-import':await importWorld();break;
+ case 'reload-save':if(confirm('Reload from saved storage? Export first if you want to preserve unsaved edits.')){clearTimeout(persistTimer);location.reload()}break;
+ case 'clear-notes':if(confirm('Permanently remove all personal notes?'))mutate(()=>{state.notes=[]},'Notes cleared.');break;
+ case 'reset':if(confirm('Permanently replace this world? Export a backup first.'))await replaceWorld(fresh());break;
+ default:toast('Unknown action.');}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled||!state)return;dispatch(b.dataset.action).catch(err=>{console.error(err);toast('Unable to complete: '+err.message)})});
+$('#themeBtn').addEventListener('click',()=>state&&dispatch('theme'));
+$('#menuBtn').addEventListener('click',openDrawer);$('#scrim').addEventListener('click',()=>closeDrawer(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer){closeDrawer(true);return}if(drawer&&e.key==='Tab'){let items=$$('#side button:not([disabled])');if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0]?.focus()}}});
+matchMedia('(max-width:790px)').addEventListener('change',()=>closeDrawer());
+$('#search').addEventListener('input',e=>{if(!state)return;searchTerm=e.target.value;if(searchTerm.trim()){if(route!=='search')searchOrigin=route;route='search';if(location.hash!=='#search')history.replaceState(null,'','#search');render()}else if(route==='search'){route=searchOrigin;history.replaceState(null,'','#'+route);render()}});
+document.addEventListener('input',e=>{if(e.target.id?.startsWith('c')&&route==='creator')drawPreview();if(e.target.id==='journalFilter'){let q=e.target.value.toLowerCase();$('#journalRows').innerHTML=timeline(state.journal.filter(j=>(j.text+' '+j.kind).toLowerCase().includes(q)))}});
+document.addEventListener('change',e=>{if(e.target.dataset.pref&&state){let k=e.target.dataset.pref;if(Object.hasOwn(initialPrefs,k)&&k!=='theme'){mutate(()=>{state.prefs[k]=e.target.checked});$('#main').focus({preventScroll:true})}}if(e.target.id==='netAllowed'){netAllowed=e.target.checked;if(!netAllowed){closePeer();toast('Optional online services disabled for this session.')}else toast('Optional services enabled; requests still require consent.')}if(e.target.id==='cFamily'){let f=families[e.target.value];if(f){$('#cColor').value=f.colors[0];$('#cBelly').value=f.colors[1];drawPreview()}}});
+window.addEventListener('hashchange',()=>{let r=location.hash.slice(1);if(!routes.some(x=>x.id===r)){history.replaceState(null,'','#home');r='home'}if(r!==route){if(gameTimer){clearTimeout(gameTimer);gameTimer=0;if(game?.flipped)game.flipped=[]}route=r;render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});closeDrawer()}});
+window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);
+window.addEventListener('storage',e=>{if(e.key==='wonderlings.v1'&&state&&!db){storageBlocked=true;storage='Another tab saved · export / reload';updateStatus();toast('Another tab changed the saved world. Export before reloading.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state){if(persistTimer)persist()}else if(state){catchup();save();if(route==='home')render()}});
+window.addEventListener('pagehide',()=>{if(state&&!storageBlocked&&persistTimer)persist()});
+setInterval(()=>{if(state&&!document.hidden){updateDynamic();if(state.lastTick+60000<Date.now()){catchup();save();if(route==='home'&&!document.activeElement?.matches('button,input,select,textarea'))render()}}},1000);
+route=location.hash.slice(1)||'home';if(!routes.some(x=>x.id===route)){route='home';history.replaceState(null,'','#home')}
+closeDrawer();load().catch(e=>{$('#main').innerHTML='<h1>Could not wake the world</h1><p>'+esc(e.message)+'</p><p>Reload this page to try again.</p>'});
+window.wlArt=(c,p,x,y,s)=>creatureArt(c,p,x,y,s,0);window.wlMake=f=>creature(families[f].name,f,'gallery-'+f);window.wlFam=()=>families;window.wlRedraw=()=>state&&render();
+window.wlPeek=()=>{try{const p=pet();return{name:p.name,weather:state.world.weather,color:p.style.belly}}catch{return null}};
+</script>
+<script>
+/* LIVING LAYER: self-contained add-on that only reads the page, never the save data.
+   Extend it by adding a <details> panel to the dock, or new particle types in lights(). */
+(()=>{
+const main=document.getElementById('main');
+const calm=()=>document.body.classList.contains('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1. Lighting + depth-of-field fireflies over each habitat. Fewer on modest devices. */
+function lights(scene){
+ const base=scene.querySelector('canvas'); if(!base||scene.querySelector('.wl-air')||document.body.classList.contains('wl-gpu'))return;
+ const c=document.createElement('canvas'); c.className='wl-air'; c.setAttribute('aria-hidden','true'); base.after(c);
+ const g=c.getContext('2d'); let mx=.7,my=.2;
+ const dots=Array.from({length:(navigator.hardwareConcurrency||4)>4?60:28},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,p:Math.random()*6.3}));
+ scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+ const glow=(x,y,r,col)=>{const G=g.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,col);G.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=G;g.fillRect(x-r,y-r,r*2,r*2)};
+ const draw=t=>{ if(!c.isConnected)return; requestAnimationFrame(draw); if(document.hidden)return;
+  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); g.globalCompositeOperation='lighter';
+  glow(mx*w,my*h,w*.45,'rgba(255,226,165,.2)');
+  if(calm())return;
+  for(const p of dots){const x=p.x*w+Math.sin(t/2600+p.p)*22*p.z+(mx-.5)*30*p.z, y=(((p.y-t*p.z*.000007)%1)+1)%1*h;
+   glow(x,y,3+p.z*11,`rgba(255,247,200,${(.2+.6*Math.sin(t/900+p.p)**2)*p.z})`)}
+ };
+ requestAnimationFrame(draw);
+}
+
+/* 2. Dock: table of contents + a healing minute + a bridge to real people. */
+const dock=document.createElement('nav'); dock.className='wl-dock'; dock.setAttribute('aria-label','Page tools');
+dock.innerHTML=`<details><summary>📑 On this page</summary><p class="small">Tap a heading to jump to it.</p><div id="wlToc"></div></details>
+<details><summary>🌿 Calm together</summary><p class="small">One gentle minute. Breathe comfortably and stop whenever you like.</p><div id="wlOrb" aria-hidden="true"></div><p id="wlCue" aria-live="polite">Ready when you are.</p><button id="wlBreath">Start / stop breathing</button><p class="small">Friends matter too:</p><button id="wlInvite">Write a no-pressure invitation</button></details>`;
+document.body.append(dock);
+const $=id=>document.getElementById(id), cue=$('wlCue'); let anim,tick;
+const stop=m=>{clearInterval(tick);anim?.cancel();anim=null;cue.textContent=m};
+$('wlBreath').onclick=()=>{ if(anim)return stop('Rested. Well done.');
+ const k=calm()?[{opacity:.4},{opacity:1,offset:.4},{opacity:.4}]:[{transform:'scale(.5)'},{transform:'scale(1)',offset:.4},{transform:'scale(.5)'}];
+ anim=$('wlOrb').animate(k,{duration:10000,iterations:6});
+ const say=()=>{cue.textContent=anim.currentTime%10000<4000?'Breathe in…':'Breathe out…'}; say(); tick=setInterval(say,500);
+ anim.onfinish=()=>stop('One calm minute, complete.')};
+/* Sharing happens only on tap; nothing from your world is included. */
+$('wlInvite').onclick=async()=>{const text='Would you like to take a calm minute together and meet my little Wonderling? No pressure at all.';
+ try{ if(navigator.share)await navigator.share({text}); else{await navigator.clipboard.writeText(text);cue.textContent='Invitation copied.'} }
+ catch(e){ if(e.name!=='AbortError')cue.textContent=text }};
+
+/* 3. Zero-harm note, outside <main> so page changes never erase it. */
+const note=document.createElement('footer'); note.className='footer wl-harm';
+note.innerHTML='<strong>Zero Harm &amp; Anti-Coercion.</strong> No guilt, no punishment for being away, no ads or analytics. Optional online features ask first. Never use this game to pressure, watch or manipulate anyone.';
+document.querySelector('.shell').after(note);
+
+/* 4. Re-apply after the game redraws a page. */
+let seen='';
+const refresh=()=>{ main.querySelectorAll('.scene').forEach(lights);
+ const hs=[...main.querySelectorAll('h1,h2,h3')], key=hs.map(h=>h.textContent).join('|'); if(key===seen)return; seen=key;
+ $('wlToc').replaceChildren(...hs.map((h,i)=>{const b=document.createElement('button');b.textContent=h.textContent;
+  b.onclick=()=>main.querySelectorAll('h1,h2,h3')[i]?.scrollIntoView({behavior:calm()?'auto':'smooth'});return b}))};
+new MutationObserver(refresh).observe(main,{childList:true,subtree:true}); refresh();
+})();
+</script>
+<script>
+/* WEBGPU LAYER: sky shader on every page + compute particles over habitats.
+   Extend: add a weather number in WX and handle it in the SIM shader. */
+(async()=>{
+const body=document.body,main=document.getElementById('main'),dock=document.querySelector('.wl-dock'),$=id=>document.getElementById(id);
+const calm=()=>body.classList.contains('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let fx=load('wonderlings.fx','full'),notes=load('wonderlings.lanterns',[]),device,paint=()=>{};
+if(!Array.isArray(notes))notes=[];
+
+/* Wonder studio: native Popover, graphics control, gratitude lanterns, postcard. All local. */
+const st=document.createElement('div');st.id='wlStudio';st.popover='auto';
+st.innerHTML=`<h2>✨ Wonder studio</h2><label for="wlFx">Graphics</label><select id="wlFx"><option value="full">Full wonder</option><option value="gentle">Gentle (saves battery)</option><option value="off">Off</option></select><p class="small" id="wlGpu">Checking graphics…</p>
+<label for="wlNote">Gratitude lantern</label><p class="small">Write something you’re thankful for. With WebGPU, it floats in your sky as a light. It stays in this browser.</p><input id="wlNote" maxlength="80"><div class="actions"><button id="wlRelease">Release</button><button id="wlClear">Clear all lanterns</button></div><ul id="wlList" class="small"></ul>
+<div class="actions"><button id="wlCard">📸 Save a postcard</button><button popovertarget="wlStudio">Close</button></div><p id="wlMsg" class="small" aria-live="polite"></p>`;
+body.append(st);
+const open=document.createElement('button');open.textContent='✨ Wonder studio';open.setAttribute('popovertarget','wlStudio');dock?.append(open);
+const list=()=>$('wlList').replaceChildren(...notes.map(n=>{const li=document.createElement('li');li.textContent=n;return li}));list();
+$('wlRelease').onclick=()=>{const v=$('wlNote').value.trim().slice(0,80);if(!v)return;notes=[...notes,v].slice(-24);save('wonderlings.lanterns',notes);$('wlNote').value='';list()};
+$('wlClear').onclick=()=>{notes=[];save('wonderlings.lanterns',notes);list()};
+$('wlCard').onclick=()=>{const src=main.querySelector('.scene canvas:not(.wl-gpuc):not(.wl-air)');
+ if(!src){$('wlMsg').textContent='Open a page with a habitat first.';return}
+ const c=document.createElement('canvas'),m=Math.max(44,src.width/11),p=window.wlPeek?.()||{};c.width=src.width;c.height=src.height+m;const g=c.getContext('2d');
+ g.fillStyle='#fffefa';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0);g.fillStyle='#20372f';g.font=`${m*.45}px Georgia,serif`;g.fillText(`${p.name||'My Wonderling'} says hello`,m*.4,src.height+m*.65);
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wonderling-postcard.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})};
+const sel=$('wlFx');sel.value=fx;body.dataset.fx=fx;
+
+/* Shaders */
+const HEAD=`struct U{res:vec2f,t:f32,k:f32,mouse:vec2f,mode:f32,n:f32,tint:vec4f}
+struct P{pos:vec2f,vel:vec2f,seed:vec4f}
+@group(0)@binding(0)var<uniform>u:U;
+`;
+const SKY=`fn hs(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
+fn ns(p:vec2f)->f32{let i=floor(p);let f=fract(p);let s=f*f*(3.0-2.0*f);return mix(mix(hs(i),hs(i+vec2f(1,0)),s.x),mix(hs(i+vec2f(0,1)),hs(i+vec2f(1,1)),s.x),s.y);}
+fn fbm(q:vec2f)->f32{var p=q;var a=0.5;var v=0.0;for(var i=0;i<4;i++){v+=a*ns(p);p*=2.03;a*=0.5;}return v;}
+@vertex fn vs(@builtin(vertex_index)i:u32)->@builtin(position)vec4f{var p=array<vec2f,3>(vec2f(-1,-3),vec2f(-1,1),vec2f(3,1));return vec4f(p[i],0,1);}
+@fragment fn fs(@builtin(position)c:vec4f)->@location(0)vec4f{
+ let uv=c.xy/u.res;let asp=vec2f(u.res.x/u.res.y,1.0);let t=u.t;let night=u.k;
+ var col=mix(mix(vec3f(.76,.90,.96),vec3f(1.0,.82,.73),u.tint.a),vec3f(.96,.96,.90),uv.y);
+ col=mix(col,mix(vec3f(.02,.05,.11),vec3f(.06,.15,.12),uv.y),night);
+ let cl=smoothstep(.42,.85,fbm(uv*asp*3.0+vec2f(t*.025,0.0)));
+ col=mix(col,mix(vec3f(1),vec3f(.11,.17,.25),night),cl*.65);
+ let w=fbm(vec2f(uv.x*3.0+t*.05,t*.04));let d=(uv.y-.1-w*.4)*7.0;
+ col+=exp(-d*d)*w*mix(vec3f(.1,.65,.45),vec3f(.45,.25,.8),uv.x)*night*(.7+.6*ns(vec2f(uv.x*40.0,t*.2)));
+ let s=(uv-vec2f(.85,.06))*asp;let ray=ns(vec2f(atan2(s.y,s.x)*9.0,t*.15));
+ col+=mix(vec3f(.5,.36,.14),vec3f(.3,.4,.7),night)*exp(-length(s)*2.6)*(.5+.7*ray);
+ let g=floor(c.xy/2.0);col+=vec3f(night*step(.997,hs(g))*(.5+.5*sin(t*2.0+hs(g.yx)*6.28)));
+ for(var j=0.0;j<u.n;j+=1.0){let y=1.1-fract(hs(vec2f(j,7.7))+t*.012)*1.2;let x=.06+.88*hs(vec2f(j,3.1))+sin(t*.5+j)*.015;let q=(uv-vec2f(x,y))*asp;
+  col=mix(col,vec3f(1.0,.6,.2),min(1.0,exp(-dot(q,q)*6000.0)+.4*exp(-dot(q,q)*600.0)));}
+ return vec4f(col,1);}`;
+const SIM=`@group(0)@binding(1)var<storage,read_write>ps:array<P>;
+@compute @workgroup_size(64)fn cs(@builtin(global_invocation_id)id:vec3u){
+ if(id.x>=arrayLength(&ps)){return;}
+ var p=ps[id.x];let t=u.t;
+ var f=vec2f(sin(t*.7+p.seed.y*20.0+p.pos.y*9.0),cos(t*.6+p.seed.z*20.0+p.pos.x*9.0))*.035;
+ if(u.mode==1.0){f.y=.06+p.seed.x*.07;}
+ if(u.mode==2.0){f=vec2f(.04,.8+p.seed.x*.5);}
+ if(u.mode==3.0){f.x+=.2;}
+ let d=u.mouse-p.pos;let r=length(d);
+ if(r<.2){f+=vec2f(-d.y,d.x)*(.2-r)*4.0+d*.3;}
+ p.vel=mix(p.vel,f,.05);p.pos=fract(p.pos+p.vel*u.k);
+ ps[id.x]=p;}`;
+const DRAW=`@group(0)@binding(1)var<storage,read>ps:array<P>;
+struct V{@builtin(position)p:vec4f,@location(0)uv:vec2f,@location(1)a:f32}
+@vertex fn vs(@builtin(vertex_index)i:u32,@builtin(instance_index)ii:u32)->V{
+ let p=ps[ii];let q=vec2f(f32(i&1u),f32(i>>1u))*2.0-1.0;
+ var s=vec2f((1.5+pow(p.seed.x,5.0)*14.0)*u.n);
+ if(u.mode==2.0){s=vec2f(1.0,12.0)*u.n;}
+ var o:V;o.p=vec4f(vec2f(p.pos.x*2.0-1.0,1.0-p.pos.y*2.0)+q*s/u.res*2.0,0,1);
+ o.uv=q;o.a=.25+.7*abs(sin(u.t*(.5+p.seed.y)+p.seed.w*6.28));return o;}
+@fragment fn fs(v:V)->@location(0)vec4f{
+ let r=dot(v.uv,v.uv);let g=exp(-r*4.5)*v.a*.8;
+ return vec4f(mix(u.tint.rgb,vec3f(1),exp(-r*20.0))*g,g);}`;
+
+/* GPU start-up. Any failure leaves the lighter 2D fireflies in place. */
+const scenes=new Map();
+const drop=()=>{scenes.forEach(o=>{o.c.remove();o.U.destroy();o.ps.destroy()});scenes.clear()};
+sel.onchange=()=>{fx=sel.value;save('wonderlings.fx',fx);body.dataset.fx=fx;drop()};
+try{
+ const adapter=await navigator.gpu?.requestAdapter();if(!adapter)throw 0;
+ device=await adapter.requestDevice();const format=navigator.gpu.getPreferredCanvasFormat();
+ const mod=code=>device.createShaderModule({code:HEAD+code}),add={srcFactor:'one',dstFactor:'one'};
+ const S=mod(SKY),C=mod(SIM),D=mod(DRAW);
+ const [sky,sim,draw]=await Promise.all([
+  device.createRenderPipelineAsync({layout:'auto',vertex:{module:S,entryPoint:'vs'},fragment:{module:S,entryPoint:'fs',targets:[{format}]}}),
+  device.createComputePipelineAsync({layout:'auto',compute:{module:C,entryPoint:'cs'}}),
+  device.createRenderPipelineAsync({layout:'auto',vertex:{module:D,entryPoint:'vs'},fragment:{module:D,entryPoint:'fs',targets:[{format,blend:{color:add,alpha:add}}]},primitive:{topology:'triangle-strip'}})]);
+ const ubo=()=>device.createBuffer({size:48,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+ const bind=(pl,...b)=>device.createBindGroup({layout:pl.getBindGroupLayout(0),entries:b.map((buffer,binding)=>({binding,resource:{buffer}}))});
+ const surface=(c,alphaMode)=>{const x=c.getContext('webgpu');x.configure({device,format,alphaMode});return x};
+ const skyC=document.createElement('canvas');skyC.id='wlSky';skyC.setAttribute('aria-hidden','true');
+ const skyX=surface(skyC,'opaque'),skyU=ubo(),skyB=bind(sky,skyU);body.prepend(skyC);
+ body.classList.add('wl-gpu');document.querySelectorAll('.wl-air').forEach(c=>c.remove());
+ const attach=()=>main.querySelectorAll('.scene').forEach(el=>{const base=el.querySelector('canvas');if(!base||scenes.has(el))return;
+  const c=document.createElement('canvas');c.className='wl-gpuc';c.setAttribute('aria-hidden','true');base.after(c);
+  const N=fx==='gentle'?350:(navigator.hardwareConcurrency||4)>4?1400:700,data=new Float32Array(N*8);
+  for(let i=0;i<N;i++)data.set([Math.random(),Math.random(),0,0,Math.random(),Math.random(),Math.random(),Math.random()],i*8);
+  const ps=device.createBuffer({size:data.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});device.queue.writeBuffer(ps,0,data);
+  const U=ubo(),o={c,x:surface(c,'premultiplied'),U,ps,N,mouse:[-1,-1],a:bind(sim,U,ps),b:bind(draw,U,ps)};
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();o.mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]});
+  el.addEventListener('pointerleave',()=>o.mouse=[-1,-1]);scenes.set(el,o)});
+ const WX={Snow:1,Rain:2,Wind:3};
+ const rgb=h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255):[1,.9,.6];
+ const size=(c,s)=>{const w=Math.max(1,Math.round(c.clientWidth*s)),h=Math.max(1,Math.round(c.clientHeight*s));if(c.width!==w||c.height!==h){c.width=w;c.height=h}};
+ const set=(buf,...v)=>device.queue.writeBuffer(buf,0,new Float32Array(v));
+ const target=(x)=>({colorAttachments:[{view:x.getCurrentTexture().createView(),loadOp:'clear',clearValue:[0,0,0,0],storeOp:'store'}]});
+ let last=0;
+ paint=now=>{const still=calm(),dt=Math.min((now-last)/1000,.05);last=now;const t=still?8:now/1000,p=window.wlPeek?.()||{},h=new Date().getHours();
+  const enc=device.createCommandEncoder();size(skyC,fx==='gentle'?.35:.6);
+  set(skyU,skyC.width,skyC.height,t,body.dataset.theme==='dark'||body.classList.contains('stars')?1:0,0,0,0,notes.length,0,0,0,h<8||h>=17?1:0);
+  let pass=enc.beginRenderPass(target(skyX));pass.setPipeline(sky);pass.setBindGroup(0,skyB);pass.draw(3);pass.end();
+  const dpr=Math.min(devicePixelRatio||1,2);
+  for(const [el,o] of scenes){if(!el.isConnected){o.U.destroy();o.ps.destroy();scenes.delete(el);continue}
+   size(o.c,dpr);set(o.U,o.c.width,o.c.height,t,still?0:dt,...o.mouse,WX[p.weather]||0,dpr,...rgb(p.color),1);
+   if(!still){const cp=enc.beginComputePass();cp.setPipeline(sim);cp.setBindGroup(0,o.a);cp.dispatchWorkgroups(Math.ceil(o.N/64));cp.end()}
+   pass=enc.beginRenderPass(target(o.x));pass.setPipeline(draw);pass.setBindGroup(0,o.b);pass.draw(4,o.N);pass.end()}
+  device.queue.submit([enc.finish()])};
+ let frame=0,dead=false;
+ device.lost.then(()=>{dead=true;drop();skyC.remove();body.classList.remove('wl-gpu')});
+ const loop=now=>{if(dead)return;requestAnimationFrame(loop);if(document.hidden||fx==='off'||(calm()&&frame++%30))return;attach();paint(now)};
+ requestAnimationFrame(loop);
+ $('wlGpu').textContent='WebGPU is active: live sky and particle habitats.';
+}catch{$('wlGpu').textContent='WebGPU isn’t available here, so you’re seeing the lighter graphics.'}
+
+/* Pointer "lighting" on cards. */
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+})();
+</script>
+<script>
+/* CREATURE LAYER: WebGPU draws every family, stage and hybrid.
+   Extend: add a case in back()/front() and append the family name to IDS. */
+(async()=>{
+const body=document.body,$=id=>document.getElementById(id),put=(tag,props={})=>Object.assign(document.createElement(tag),props);
+const IDS='woodland avian frost ember ocean storm crystal solar lunar cosmic fungal aquatic mechanical luminous aurora mossback moonpetal starwhale harmony'.split(' ');
+const STAGES=['Hatchling','Juvenile','Explorer','Guardian','Elder'],LEVEL=[1,3,7,12,20];
+
+/* 1. Gallery of every evolution form (opens from Wonder studio). */
+const gal=put('div',{id:'wlGallery',popover:'auto'});
+gal.innerHTML='<h2>🧬 Every evolution form</h2><p class="small">19 families, each with 5 growth stages (levels 1, 3, 7, 12 and 20). Pick a hybrid partner to see the blended forms.</p><label for="wlMix">Hybrid partner</label><select id="wlMix"><option value="">None</option></select> <button popovertarget="wlGallery">Close</button><p class="small" id="wlNoGpu"></p><div id="wlGrid"></div>';
+body.append(gal);
+const open=put('button',{textContent:'🧬 See every evolution form'});open.setAttribute('popovertarget','wlGallery');
+$('wlStudio')?.querySelector('h2').after(open);
+function fill(){const F=window.wlFam?.();if(!F)return;const mix=$('wlMix');
+ if(mix.options.length<2)IDS.forEach(k=>mix.add(new Option(F[k].name,k)));
+ $('wlNoGpu').textContent=window.wlBeast?'':'You are seeing the simpler art. Stage details need WebGPU and graphics switched on.';
+ $('wlGrid').replaceChildren(...IDS.map(k=>{const sec=mix.value&&mix.value!==k?mix.value:null,box=put('section'),row=put('div',{className:'wl-row'});
+  box.append(put('h3',{textContent:`${F[k].icon} ${F[k].name}${sec?' × '+F[sec].name:''}`}),row);
+  STAGES.forEach((name,i)=>{const fig=put('figure'),c=put('canvas',{width:240,height:240});c.setAttribute('role','img');c.setAttribute('aria-label',`${F[k].name} ${name}`);
+   fig.append(c,put('figcaption',{textContent:name}));row.append(fig);
+   window.wlArt(c.getContext('2d'),{...window.wlMake(k),level:LEVEL[i],secondary:sec},120,130,148)});
+  return box}))}
+gal.addEventListener('toggle',e=>{if(e.newState==='open')fill()});$('wlMix').onchange=fill;
+
+/* 2. The renderer: draws on one hidden WebGPU canvas, then copies into the game's 2D canvas. */
+const BEAST=`struct U{a:vec4f,b:vec4f,c:vec4f,col:vec4f,bel:vec4f,sec:vec4f,eye:vec4f}
+@group(0)@binding(0)var<uniform>u:U;
+@vertex fn vs(@builtin(vertex_index)i:u32)->@builtin(position)vec4f{var v=array<vec2f,3>(vec2f(-1,-3),vec2f(-1,1),vec2f(3,1));return vec4f(v[i],0,1);}
+fn hs(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
+fn ns(p:vec2f)->f32{let i=floor(p);let f=fract(p);let s=f*f*(3.0-2.0*f);return mix(mix(hs(i),hs(i+vec2f(1,0)),s.x),mix(hs(i+vec2f(0,1)),hs(i+vec2f(1,1)),s.x),s.y);}
+// shapes: ellipse, capsule, triangle, rotation
+fn el(p:vec2f,c:vec2f,r:vec2f)->f32{return (length((p-c)/r)-1.0)*min(r.x,r.y);}
+fn sg(p:vec2f,a:vec2f,b:vec2f,r:f32)->f32{let e=b-a;return length(p-a-e*clamp(dot(p-a,e)/dot(e,e),0.0,1.0))-r;}
+fn ed(p:vec2f,a:vec2f,b:vec2f)->f32{return dot(p-a,normalize(vec2f(b.y-a.y,a.x-b.x)));}
+fn tri(p:vec2f,a:vec2f,b:vec2f,c:vec2f)->f32{let s=sign((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x));return max(max(ed(p,a,b)*s,ed(p,b,c)*s),ed(p,c,a)*s);}
+fn rt(p:vec2f,c:vec2f,a:f32)->vec2f{let d=p-c;return c+vec2f(d.x*cos(a)+d.y*sin(a),d.y*cos(a)-d.x*sin(a));}
+// paint over, soft 3D light, lit blob
+fn ov(o:ptr<function,vec4f>,col:vec3f,d:f32){let a=clamp(.5-d*u.a.x/160.0,0.0,1.0);*o=vec4f(col,1)*a+(*o)*(1.0-a);}
+fn lit(col:vec3f,p:vec2f,c:vec2f,r:vec2f)->vec3f{let q=(p-c)/r;let n=normalize(vec3f(q,sqrt(max(.04,1.0-dot(q,q)))));let L=normalize(vec3f(-.5,-.7,.65));
+ return col*(.58+.55*max(dot(n,L),0.0))+vec3f(.22)*pow(max(dot(reflect(-L,n),vec3f(0,0,1)),0.0),22.0)+vec3f(1,.86,.65)*pow(1.0-n.z,3.0)*.3;}
+fn bl(o:ptr<function,vec4f>,p:vec2f,c:vec2f,r:vec2f,col:vec3f){ov(o,lit(col,p,c,r),el(p,c,r));}
+// family ornaments behind the body
+fn back(o:ptr<function,vec4f>,p:vec2f,id:i32,t:f32){
+ let m=vec2f(abs(p.x),p.y);
+ switch id{
+  case 3:{let n=ns(p*.13+vec2f(0,t*3.0));ov(o,mix(vec3f(1,.4,.08),vec3f(1,.85,.3),n),el(p,vec2f(0,-34),vec2f(30,34))+(n-.5)*22.0);}
+  case 5:{bl(o,m,vec2f(42,30),vec2f(22,15),vec3f(.62,.65,.78));bl(o,m,vec2f(24,42),vec2f(22,14),vec3f(.7,.72,.85));}
+  case 7:{let d=p-vec2f(0,-2);let r=length(d);ov(o,vec3f(1,.78,.25),max(r-56.0-13.0*pow(abs(cos(atan2(d.y,d.x)*7.0+t*.4)),10.0),50.0-r));}
+  case 9:{ov(o,vec3f(.72,.6,.95),abs(el(rt(p,vec2f(0,5),-.35),vec2f(0,5),vec2f(68,20)))-1.3);}
+  case 11:{ov(o,vec3f(.35,.65,.85),tri(m,vec2f(38,-4),vec2f(70,-14),vec2f(58,28)));}
+  case 14:{ov(o,mix(vec3f(.3,.95,.7),vec3f(.65,.45,1),p.x/140.0+.5),max(abs(p.y+28.0-13.0*sin(p.x*.06+t))-4.5,abs(p.x)-72.0));}
+  case 15:{bl(o,p,vec2f(0,4),vec2f(62,52),vec3f(.38,.46,.22)*(.8+.4*step(.5,ns(p*.09))));}
+  case 16:{bl(o,rt(m,vec2f(50,-12),.5),vec2f(50,-12),vec2f(22,34),vec3f(.8,.7,.95));bl(o,m,vec2f(48,24),vec2f(20,18),vec3f(.95,.75,.88));ov(o,vec3f(1,.95,.7),el(m,vec2f(57,-20),vec2f(6,6)));}
+  case 17:{bl(o,rt(p,vec2f(56,8),-.7),vec2f(56,8),vec2f(22,9),vec3f(.35,.52,.75));bl(o,rt(p,vec2f(58,30),.45),vec2f(58,30),vec2f(20,9),vec3f(.35,.52,.75));}
+  case 18:{bl(o,rt(m,vec2f(52,0),.6),vec2f(52,0),vec2f(14,36),vec3f(1,.95,.8));ov(o,vec3f(1,.82,.35),abs(el(p,vec2f(0,-62),vec2f(30,8)))-1.6);}
+  default:{}
+ }
+}
+// family ornaments in front
+fn front(o:ptr<function,vec4f>,p:vec2f,id:i32,t:f32,col:vec3f){
+ let m=vec2f(abs(p.x),p.y);
+ switch id{
+  case 0:{ov(o,vec3f(.35,.55,.2),sg(p,vec2f(0,-44),vec2f(0,-60),1.8));bl(o,rt(p,vec2f(-9,-63),.5),vec2f(-9,-63),vec2f(11,5.5),vec3f(.45,.75,.3));bl(o,rt(p,vec2f(9,-65),-.5),vec2f(9,-65),vec2f(11,5.5),vec3f(.55,.82,.35));}
+  case 1,14:{bl(o,p,vec2f(0,-54),vec2f(5,14),col);bl(o,rt(m,vec2f(10,-51),.55),vec2f(10,-51),vec2f(5,12),col);}
+  case 2:{let ice=vec3f(.86,.96,1);ov(o,ice,sg(m,vec2f(15,-43),vec2f(30,-68),2.8));ov(o,ice,sg(m,vec2f(22,-55),vec2f(40,-58),2.2));ov(o,ice,sg(m,vec2f(26,-62),vec2f(21,-74),2.0));}
+  case 3:{ov(o,vec3f(1,.55,.1),tri(p,vec2f(-6,-28),vec2f(2.0*sin(t*6.0),-45),vec2f(6,-28)));}
+  case 4:{bl(o,p,vec2f(0,-47),vec2f(19,9.0+2.0*sin(t*3.0)),vec3f(.35,.75,.85));ov(o,vec3f(.8,.97,1),abs(el(p,vec2f(56,-30.0-9.0*fract(t*.4)),vec2f(5,5)))-.9);}
+  case 5:{let z=vec3f(1,.9,.25)*(.85+.3*step(.9,fract(t*.7)));ov(o,z,tri(p,vec2f(3,-45),vec2f(-7,-29),vec2f(3,-31)));ov(o,z,tri(p,vec2f(-2,-33),vec2f(8,-33),vec2f(-4,-19)));}
+  case 6:{let g=vec3f(.86,.65,.95);ov(o,g*1.05,tri(p,vec2f(-18,-40),vec2f(-13,-66),vec2f(-3,-43)));ov(o,g*1.15,tri(p,vec2f(-7,-43),vec2f(2,-76),vec2f(10,-43)));ov(o,g*.9,tri(p,vec2f(7,-43),vec2f(22,-63),vec2f(19,-38)));}
+  case 7:{bl(o,p,vec2f(0,-31),vec2f(6,6),vec3f(1,.75,.2));}
+  case 8:{ov(o,vec3f(1,.96,.72),max(el(p,vec2f(0,-31),vec2f(9,9)),-el(p,vec2f(5,-34),vec2f(8,8))));}
+  case 9:{let a=t*.7+1.0;bl(o,p,rt(vec2f(68.0*cos(a),5.0+20.0*sin(a)),vec2f(0,5),-.35),vec2f(6,6),vec3f(.95,.7,.5));}
+  case 10:{ov(o,lit(vec3f(.78,.3,.27),p,vec2f(0,-34),vec2f(48,28)),max(el(p,vec2f(0,-34),vec2f(48,27)),p.y+31.0));
+   for(var i=0;i<5;i++){let k=f32(i-2);ov(o,vec3f(1,.93,.82),el(p,vec2f(k*16.0,-46.0+abs(k)*4.0),vec2f(4.5,3.5)));}}
+  case 11:{bl(o,rt(p,vec2f(3,-52),-.4),vec2f(3,-52),vec2f(8,16),vec3f(.35,.65,.85));}
+  case 12:{ov(o,vec3f(.6,.67,.66),sg(p,vec2f(0,-45),vec2f(0,-62),2.2));bl(o,p,vec2f(0,-65),vec2f(6,6),mix(vec3f(.3,.7,.45),vec3f(.65,1,.75),step(0.0,sin(t*3.0))));bl(o,m,vec2f(39,-12),vec2f(6,6),vec3f(.7,.75,.76));ov(o,vec3f(.25,.3,.32),sg(m,vec2f(36,-12),vec2f(42,-12),.8));}
+  case 13:{for(var i=0;i<4;i++){let k=f32(i);let g=.5+.5*sin(t*2.0+k);ov(o,vec3f(.75,1,.65)*(.8+.4*g),el(m,vec2f(37.0-k*k*2.0,-18.0+k*14.0),vec2f(2.5+g,2.5+g)));}}
+  case 15:{for(var i=0;i<3;i++){let k=f32(i-1);bl(o,p,vec2f(k*11.0,-47.0+abs(k)*4.0),vec2f(8,6),vec3f(.45,.62,.22));}}
+  case 16:{ov(o,vec3f(.45,.35,.6),sg(m,vec2f(8,-43),vec2f(24,-68),1.2));bl(o,m,vec2f(25,-70),vec2f(5,5),vec3f(.95,.75,.9));}
+  case 17:{for(var i=0;i<4;i++){let k=fract(t*.3+f32(i)*.25);ov(o,vec3f(.75,.95,1),el(p,vec2f((f32(i)-1.5)*16.0*(.3+k),-50.0-24.0*k),vec2f(2.8,2.8)));}}
+  case 18:{bl(o,m,vec2f(3,-33),vec2f(4,4),vec3f(1,.78,.35));}
+  default:{}
+ }
+}
+@fragment fn fs(@builtin(position)pos:vec4f)->@location(0)vec4f{
+ let t=u.a.y;let stage=i32(u.a.z);let seed=u.a.w;let fam=i32(u.b.x);let sec=i32(u.b.y);
+ let ears=i32(u.b.z);let wings=i32(u.b.w);let tail=i32(u.c.x);let pat=i32(u.c.y);let gz=u.c.zw;
+ let raw=(pos.xy/u.a.x-.5)*160.0;
+ // growth and breathing
+ var p=(raw-vec2f(0,50))/(.8+.058*u.a.z)+vec2f(0,50);
+ let br=.024*sin(t*2.3);p=vec2f(p.x/(1.0-br*.5),(p.y-47.0)/(1.0+br)+47.0);
+ let A=u.col.rgb;let B=u.bel.rgb;let m=vec2f(abs(p.x),p.y);
+ let furry=fam!=12&&fam!=4&&fam!=11;let beak=fam==1||fam==14||fam==11;let orange=vec3f(.88,.6,.24);let gold=vec3f(1,.82,.35);
+ var o=vec4f(0,0,0,.22*(1.0-smoothstep(.3,1.0,length((raw-vec2f(0,52))/vec2f(44,8)))));
+ if(sec>=0||fam==7||fam==9||fam==13||fam==14||fam==17||fam==18){let g=.45*exp(-dot(raw,raw)/2100.0);o=vec4f(mix(B,gold,.5)*g,g)+o*(1.0-g);}
+ back(&o,p,fam,t);if(sec>=0){back(&o,p,sec,t);}
+ if(tail>0){let q=rt(p,vec2f(34,20),.35+.1*sin(t*1.7));bl(&o,q,vec2f(50,20),vec2f(28,12),A);if(tail==2){bl(&o,q,vec2f(66,13),vec2f(14,15),A);bl(&o,q,vec2f(65,13),vec2f(7,7),B);}}
+ if(ears==2){ov(&o,lit(A,p,vec2f(0,-40),vec2f(62,45)),tri(m,vec2f(13,-42),vec2f(51,-72),vec2f(42,-18)));ov(&o,B,tri(m,vec2f(26,-40),vec2f(45,-62),vec2f(39,-30)));}
+ if(ears==1&&fam!=1&&fam!=14){bl(&o,m,vec2f(30,-38),vec2f(18,23),A);bl(&o,m,vec2f(30,-41),vec2f(9,12),B);}
+ // furry, scaled or metal body; hybrids blend in the partner colour
+ let d0=p-vec2f(0,3);let dir=normalize(d0+vec2f(.001,.001));
+ var dB=el(p,vec2f(0,3),vec2f(47,49));
+ if(furry){dB+=(ns(dir*23.0+vec2f(t*.5,0))-.5)*4.0+(ns(dir*57.0)-.5)*2.4;}
+ var bc=mix(B,A,smoothstep(.05,.75,length(p-vec2f(-18,-30))/75.0));
+ if(sec>=0){bc=mix(bc,u.sec.rgb,smoothstep(0.0,42.0,p.y+8.0*sin(p.x*.12))*.8);}
+ if(furry){bc*=.84+.32*ns(dir*75.0+vec2f(length(d0)*.2,0));}
+ if(fam==4||fam==11){let g=vec2f(p.x/10.0+floor(p.y/8.0)*.5,p.y/8.0);bc*=1.08-.24*smoothstep(.3,.52,length(fract(g)-.5));}
+ if(fam==12){bc*=1.0-.35*(1.0-smoothstep(.4,1.2,abs(p.y-24.0)));}
+ if(fam==9){bc+=vec3f(step(.965,hs(floor(p/2.5)+seed))*(.45+.4*sin(t*3.0+p.x)));}
+ ov(&o,lit(bc,p,vec2f(0,3),vec2f(47,49)),dB);
+ ov(&o,lit(B,p,vec2f(0,19),vec2f(32,28)),el(p,vec2f(0,19),vec2f(31,27))*.3);
+ // markings
+ if(pat==1||pat==2){for(var i=0;i<14;i++){let k=f32(i)+seed*37.0;let c=vec2f((hs(vec2f(k,1.7))-.5)*64.0,hs(vec2f(k,4.2))*18.0-38.0);var d=el(p,c,vec2f(1.9,1.6));
+  if(pat==2){d=min(sg(p,c-vec2f(2.6,0),c+vec2f(2.6,0),.6),sg(p,c-vec2f(0,2.6),c+vec2f(0,2.6),.6));}ov(&o,B,d);}}
+ if(pat==3){for(var i=0;i<3;i++){let cy=-15.0-f32(i)*6.0;ov(&o,B,max(abs(length(p-vec2f(0,cy))-28.0)-1.2,p.y-cy+9.0));}}
+ if(wings>0){bl(&o,rt(m,vec2f(35,10),.33+.08*sin(t*2.0)),vec2f(40,14),select(vec2f(14,20),vec2f(26,31),wings==2),A*1.05);}
+ bl(&o,m,vec2f(19,49),vec2f(12,6.5),select(A*.9,orange,beak));
+ let ck=.55*(1.0-smoothstep(-3.0,4.0,el(m,vec2f(28,2),vec2f(7,4))));o=vec4f(mix(o.rgb,vec3f(.95,.55,.55)*o.a,ck),o.a);
+ // eyes that blink and follow you
+ var open=1.0;if(t>0.0){let c=fract(t*.21+seed);if(c<.04){open=abs(c/.02-1.0);}}
+ let big=select(1.0,1.14,stage==0);let ex=vec2f(17,-11);
+ if(open>.18){
+  let pg=p-gz*2.4;let q=vec2f(abs(pg.x),pg.y);let white=el(m,ex,vec2f(8.5,11.0*open)*big);
+  ov(&o,vec3f(.99,.98,.96),white);
+  ov(&o,u.eye.rgb,max(el(q,ex,vec2f(6.8,9.0*open)*big),white));
+  ov(&o,vec3f(.05,.06,.08),max(el(q,ex,vec2f(4.4,6.0*open)*big),white));
+  let le=pg-vec2f(sign(p.x)*17.0,-11.0);
+  ov(&o,vec3f(1),el(le,vec2f(-2.3,-3.4),vec2f(2.4,2.8*open)));ov(&o,vec3f(1),el(le,vec2f(2.2,2.8),vec2f(1.1,1.1)));
+ }else{ov(&o,vec3f(.2,.17,.14),sg(m,vec2f(10,-11),vec2f(24,-11),1.3));}
+ if(beak){ov(&o,lit(orange*1.1,p,vec2f(0,2),vec2f(10,12)),tri(p,vec2f(-8,-1),vec2f(8,-1),vec2f(0,11)));}
+ else{let ink=vec3f(.25,.2,.16);bl(&o,p,vec2f(0,0),vec2f(4.2,3.1),ink);ov(&o,ink,max(abs(length(p-vec2f(0,3))-8.0)-.9,5.0-p.y));}
+ front(&o,p,fam,t,A);if(sec>=0){front(&o,p,sec,t,u.sec.rgb);}
+ // growth stages
+ if(stage==0){let zig=31.0+14.0*abs(fract(p.x/17.0)-.5);ov(&o,lit(vec3f(.97,.94,.84),p,vec2f(0,30),vec2f(46,32)),max(el(p,vec2f(0,30),vec2f(46,29)),zig-p.y));}
+ if(stage==1){ov(&o,A*.75,max(abs(length(p-vec2f(6,-48))-6.0)-1.6,p.x-p.y-57.0));}
+ if(stage==2){let s=vec3f(.86,.36,.25);ov(&o,lit(s,p,vec2f(0,26),vec2f(52,14)),max(dB,abs(p.y-30.0+p.x*p.x*.005)-4.5));bl(&o,rt(p,vec2f(18,38),-.5),vec2f(18,38),vec2f(5,11),s);}
+ if(stage==3){ov(&o,gold*(1.0+.15*sin(t*2.0)),abs(p.x)+abs(p.y-32.0)-7.5);ov(&o,vec3f(1,.95,.65),abs(length(p-vec2f(0,1))-57.0)-.9);}
+ if(stage==4){let w=vec3f(.96,.96,.94);ov(&o,w,sg(m,vec2f(10,-25),vec2f(29,-19),2.4));ov(&o,w,tri(p,vec2f(-12,12),vec2f(12,12),vec2f(0,35)));ov(&o,gold,abs(el(p,vec2f(0,-68),vec2f(24,6)))-1.7);}
+ return o;
+}
+`;
+try{
+ const adapter=await navigator.gpu?.requestAdapter();if(!adapter)return;
+ const device=await adapter.requestDevice(),format=navigator.gpu.getPreferredCanvasFormat(),module=device.createShaderModule({code:BEAST});
+ const pipe=await device.createRenderPipelineAsync({layout:'auto',vertex:{module,entryPoint:'vs'},fragment:{module,entryPoint:'fs',targets:[{format}]}});
+ const ubo=device.createBuffer({size:112,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+ const group=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:ubo}}]});
+ const cv=put('canvas',{width:512,height:512}),cx=cv.getContext('webgpu');cx.configure({device,format,alphaMode:'premultiplied'});
+ let mx=innerWidth/2,my=innerHeight/2;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+ const rgb=(h,d)=>{h=/^#[0-9a-f]{6}$/i.test(h)?h:d;return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+ const hash=s=>{let n=7;for(const ch of String(s))n=(n*31+ch.charCodeAt(0))>>>0;return n%997/997};
+ const near=v=>Math.max(-1,Math.min(1,v/240));
+ const beast=(c,p,x,y,size,t=0)=>{
+  const m=c.getTransform(),box=size*1.6,N=Math.min(512,Math.max(32,Math.round(box*Math.hypot(m.a,m.b))));
+  y+=Math.sin(t*1.8)*size*.03;
+  const s=p.style||{},l=p.level||1,view=c.canvas;let gx=0,gy=0;
+  if(view.isConnected){const r=view.getBoundingClientRect();gx=near(mx-r.left-(m.a*x+m.c*y+m.e)*r.width/view.width);gy=near(my-r.top-(m.b*x+m.d*y+m.f)*r.height/view.height)}
+  device.queue.writeBuffer(ubo,0,new Float32Array([N,t,l>=20?4:l>=12?3:l>=7?2:l>=3?1:0,hash(p.seed),
+   Math.max(0,IDS.indexOf(p.family)),IDS.indexOf(p.secondary),{none:0,pointed:2}[s.ears]??1,{none:0,large:2}[s.wings]??1,
+   {none:0,curl:2}[s.tail]??1,{speckled:1,stars:2,striped:3}[s.pattern]??0,gx,gy,
+   ...rgb(s.color,'#a87d56'),0,...rgb(s.belly,'#f5e2c0'),0,...rgb(window.wlFam?.()?.[p.secondary]?.colors[0],'#ffffff'),0,...rgb({gold:'#b08a22',blue:'#3f7ea8'}[s.eyes],'#33503f'),0]));
+  const enc=device.createCommandEncoder(),pass=enc.beginRenderPass({colorAttachments:[{view:cx.getCurrentTexture().createView(),loadOp:'clear',clearValue:[0,0,0,0],storeOp:'store'}]});
+  pass.setViewport(0,0,N,N,0,1);pass.setPipeline(pipe);pass.setBindGroup(0,group);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+  c.drawImage(cv,0,0,N,N,x-box/2,y-box/2,box,box);return true};
+ /* Self-test: if this browser cannot copy a WebGPU canvas, keep the original 2D art. */
+ const probe=put('canvas',{width:64,height:64}).getContext('2d',{willReadFrequently:true});
+ beast(probe,{family:'avian',level:7},32,32,40);
+ if(!probe.getImageData(32,32,1,1).data[3])return;
+ window.wlBeast=(...a)=>body.dataset.fx!=='off'&&beast(...a);
+ device.lost.then(()=>{delete window.wlBeast;window.wlRedraw?.()});
+ $('wlFx')?.addEventListener('change',()=>window.wlRedraw?.());
+ window.wlRedraw?.();
+}catch{}
+})();
+</script>
+<script>
+/* ECOSYSTEM BUILDER: a landscape that grows as you restore it. Saved only in this browser.
+   Extend: add a habitat to H, a visitor to V, or a question to Q. */
+(async()=>{
+const main=document.getElementById('main'),body=document.body,el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const calm=()=>body.classList.contains('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* id, icon, name, requirements, one lesson per level */
+const H=[['soil','🍄','Living soil',{},['A teaspoon of healthy soil can hold more microbes than there are people on Earth.','Fungal threads partner with most land plants, trading water and minerals for sugars.','Fallen leaves and compost feed the decomposers that rebuild soil.']],
+['water','💧','Water',{},['Even shallow water helps birds, insects and amphibians.','Gentle slopes and stones let small animals climb in and out safely.','Wetlands filter water, soften floods and store carbon.']],
+['meadow','🌼','Native meadow',{soil:1},['Most flowering plants rely on animals for pollination.','Native plants feed local insects, which in turn feed birds.','Blooms from spring to autumn keep pollinators fed all season.']],
+['trees','🌲','Forest',{soil:2,water:1},['Tree shade cools soil and streams.','Forests shelter most of Earth’s land species.','Canopy, shrubs and ground plants together make many more homes.']],
+['shelter','🪵','Shelter',{trees:1},['Brush piles protect small animals from weather and predators.','Standing dead trees, called snags, offer nesting holes.','Rotting “nurse logs” become seedbeds for new plants.']],
+['sky','🌌','Dark sky',{trees:1},['Bright night lights can confuse migrating birds.','Shielded, warm-coloured lamps used only when needed are kinder to insects.','Darkness lets night wildlife feed, travel and rest.']]];
+/* icon, name, requirements, field note, place on the canvas */
+const V=[['🐝','Bumblebee',{meadow:1},'Bumblebees can buzz flowers to shake pollen loose.',210,265],['🦋','Butterfly',{meadow:2},'Many caterpillars can eat only particular host plants.',650,235],
+['🐸','Frog',{water:2},'Frogs absorb water through their skin, so clean water matters.',600,420],['🐦','Chickadee',{trees:1,meadow:1},'Chickadees hide many seeds and remember where to find them.',140,200],
+['🦫','Beaver',{water:3,trees:2},'Beaver dams create wetlands that many species use.',770,385],['🦉','Owl',{trees:2,shelter:2},'Soft-edged feathers help owls fly very quietly.',830,215],
+['🦌','Deer',{water:2,trees:3},'Deer antlers are bone that is shed and regrown each year.',90,345],['✨','Fireflies',{sky:2,meadow:2},'Fireflies flash to find mates, and artificial light can hide the signal.',330,230]];
+/* question, right answer, two others, explanation */
+const Q=[['What do fungi and other decomposers do?','Return nutrients to soil','Make sunlight','Stop plants growing','Decay is how nutrients cycle back.'],
+['Why plant native flowers?','Local wildlife is adapted to them','They never need water','They glow at night','They grew up, over ages, alongside local insects.'],
+['What is a snag?','A standing dead tree','A kind of frog','A young seed','Dead wood is full of life.'],
+['What can wetlands do?','Filter water and ease floods','Create deserts','Stop the rain','Plants and soils slow and clean the water.'],
+['How can you help night-flying birds?','Turn off or shield unneeded lights','Add brighter floodlights','Play loud music','Less glare means fewer birds are drawn off course.'],
+['What is the kindest way to watch wildlife?','Quietly, from a distance','Chase it for a closer look','Feed it bread','Space keeps animals calm and safe.'],
+['What do pollinators carry between flowers?','Pollen','Soil','Snow','That transfer helps plants make seeds and fruit.'],
+['What makes a pond friendlier to wildlife?','Gentle, sloping edges','Steep, smooth walls','Adding soap','Animals need a way out.']];
+/* v2: five upgrade levels per habitat, four more habitats, more visitors, questions and real-world quests */
+const ACT={soil:['Add mulch','Make compost','Welcome earthworms','Plant cover crops','Grow a soil web'],water:['Dig a shallow dish','Slope the edges','Plant wetland edges','Restore a stream','Create a floodplain'],meadow:['Sow native grasses','Add wildflowers','Plant host plants','Extend the bloom','Leave seed heads'],trees:['Plant seedlings','Mulch saplings','Grow a canopy','Mix tree species','Protect old trees'],shelter:['Stack a brush pile','Leave a snag','Place a nurse log','Build a rock hibernaculum','Keep leaf-litter corners'],sky:['Switch off extra lights','Shield lamps','Use warm bulbs','Add motion timers','Protect the night sky'],hedge:['Plant a shrub','Add berry bushes','Grow a hedgerow','Mix native species','Let it fruit'],pollin:['Plant nectar flowers','Leave bare ground','Hang a bee hotel','Add host plants','Skip pesticides'],corridor:['Mark a path','Add stepping stones','Link habitats','Add a safe crossing','Join neighbours’ habitat'],science:['Keep a notebook','Count species','Share records','Teach a friend','Run a local bioblitz']};
+H.push(['hedge','🌿','Hedgerow',{soil:2},['Berry shrubs feed birds and give them cover.','Hedgerows act as wildlife highways between habitats.','Mixed native species fruit in different months.']],
+['pollin','🐝','Pollinator patch',{meadow:1},['Many native bees nest alone in bare ground or hollow stems.','Different flower shapes suit different pollinators.','Avoiding pesticides keeps pollinators alive.']],
+['corridor','🦊','Wildlife corridor',{hedge:1,trees:2},['Animals need safe routes between habitats.','Linked habitats let species move as the climate changes.','Quiet paths and crossings cut collisions with traffic.']],
+['science','🔭','Community science',{meadow:1},['Careful notes show how nature changes over time.','Shared observations help researchers spot trends.','Teaching others multiplies what one person can do.']]);
+V.push(['🪱','Earthworm',{soil:3},'Earthworms mix soil and open channels for air and water.',360,430],['🐿️','Squirrel',{trees:2},'Squirrels bury seeds and forget some, which plants new trees.',560,250],['🐢','Turtle',{water:3,shelter:1},'Turtles bask in sunshine to warm their bodies.',660,400],['🦆','Duck',{water:4},'Ducks can carry seeds between ponds on their feet and feathers.',700,360],['🦇','Bat',{sky:3,trees:2},'Many bats eat huge numbers of insects each night.',470,120],['🦊','Fox',{corridor:2,hedge:2},'Foxes use hedgerows and trails to travel safely.',60,400],['🐞','Ladybug',{hedge:1,meadow:2},'Ladybugs eat aphids, tiny pests of plants.',300,330]);
+Q.push(['What is a wildlife corridor?','A route linking habitats','A type of fence','A bird song','Animals can then move, feed and find mates.'],
+['Why leave some bare ground for pollinators?','Many native bees nest in soil','To grow lawn','To scare birds','Ground-nesting bees dig small burrows.'],
+['What is a hedgerow?','A line of shrubs and trees','A kind of rock','A garden tool','It offers food, cover and travel routes.'],
+['What does mulch do?','Protects soil and holds moisture','Burns weeds','Makes soil salty','A cover of leaves or wood chips shelters soil life.'],
+['Why do mixed tree species help?','They resist pests and storms better together','They all fruit at once','They need no sun','Variety spreads the risk.'],
+['Why keep a few fallen logs?','They shelter insects, fungi and amphibians','They block the sun forever','They poison soil','Rotting wood is habitat and slowly feeds the soil.'],
+['Why record what you see in nature?','Many records reveal change over time','To scare wildlife','To pick flowers','Shared notes help scientists track trends.'],
+['Which light is kinder to night insects?','Warm, shielded and only when needed','Bright, white and uncovered','Flashing blue strobes','Less glare and less blue light reduce harm.']);
+const QUESTS=['Watch birds or insects quietly for five minutes','Learn the name of one native plant near you','Pick up litter safely, with gloves','Turn off one unneeded outdoor light tonight','Let a patch of garden or lawn grow wild (check local rules)','Share one thing you learned with a friend'];
+function report(){const lv=k=>L(k),have=V.filter(v=>met(v[2])).length;
+ const m=[['🦋 Species',have/V.length],['🌳 Carbon store',(lv('soil')+lv('trees')+lv('water')+lv('meadow')+lv('hedge'))/25],['💧 Water health',(lv('water')*2+lv('soil')+lv('meadow')+lv('hedge'))/20],['🛡️ Resilience',H.filter(h=>L(h[0])>1).length/H.length]];
+ return el('div',{className:'wl-report'},el('h3',{textContent:'📊 Ecosystem report'}),...m.map(([n,v])=>el('label',{},n+' ',el('progress',{max:1,value:Math.min(1,v)}))),el('p',{className:'small',textContent:'Simple teaching indicators, not scientific measurements. Species counts visitors whose habitat is ready.'}))}
+function quests(){return el('div',{},el('h3',{textContent:'🌎 Real-world quests'}),el('p',{className:'small',textContent:'Optional and on your honour. No photos or location needed. Tick one when you have really done it (+20 🌱, once).'}),...QUESTS.map((q,i)=>{const id='wlq'+i,done=S.quests.includes(i),c=el('input',{type:'checkbox',id,checked:done,disabled:done});
+  c.onchange=()=>{if(!S.quests.includes(i)){S.quests.push(i);S.seeds+=20;save();burst(c,30);panel()}};return el('p',{},c,el('label',{htmlFor:id,textContent:' '+q}))}))}
+const COST=[10,20,35,55,80],fresh=()=>({seeds:60,lv:{},seen:[],done:[],quests:[]});
+let S=fresh(),qi=0,msg='';
+try{Object.assign(S,JSON.parse(localStorage.getItem('wonderlings.eco'))||{})}catch{}
+if(!Array.isArray(S.seen))S.seen=[];if(!Array.isArray(S.quests))S.quests=[];if(!Array.isArray(S.done))S.done=[];S.seeds=Number(S.seeds)||0;S.lv=S.lv||{};
+const save=()=>{try{localStorage.setItem('wonderlings.eco',JSON.stringify(S))}catch{}};
+const L=k=>Math.max(0,Math.min(5,S.lv[k]|0)),met=n=>Object.entries(n).every(([k,v])=>L(k)>=v),needs=n=>'Needs '+Object.entries(n).map(([k,v])=>`${H.find(h=>h[0]===k)[2]} level ${v}`).join(' and ');
+
+/* Celebration sparks */
+function burst(at,n){if(calm())return;const r=at.getBoundingClientRect();
+ for(let i=0;i<n;i++){const d=el('i',{className:'wl-spark'}),a=Math.random()*6.283,v=25+Math.random()*n*3.5;d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;d.style.color=d.style.background=`hsl(${35+Math.random()*180} 100% 68%)`;body.append(d);
+  d.animate([{transform:'scale(1.3)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+25}px) scale(.1)`,opacity:0}],{duration:650+Math.random()*650,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove()}}
+addEventListener('pointerdown',e=>{const b=e.target.closest?.('button:not(:disabled)');if(b)burst(b,9)});
+
+/* The builder panel sits under the World Canvas */
+function quiz(){const i=qi%Q.length,[q,...opts]=Q[i],why=opts.pop(),out=el('p',{className:'small',textContent:msg});out.setAttribute('aria-live','polite');
+ return el('div',{className:'wl-quiz'},el('h3',{textContent:'🎓 Learn and earn'}),el('p',{textContent:q}),...opts.map((_,j)=>{const o=opts[(j+i)%3],b=el('button',{textContent:o});
+  b.onclick=()=>{if(o!==opts[0]){b.disabled=true;out.textContent='Not quite. Have another go.';return}
+   const gain=S.done.includes(i)?3:15;if(gain===15)S.done.push(i);S.seeds+=gain;save();msg=`Yes! ${why} (+${gain} 🌱)`;qi++;burst(b,30);panel()};return b}),out)}
+function panel(){const scene=main.querySelector('#worldCanvas')?.closest('.scene');if(!scene)return;
+ let box=document.getElementById('wlEcoPanel');if(!box){box=el('section',{id:'wlEcoPanel',className:'card'});scene.after(box)}
+ const total=H.reduce((n,h)=>n+L(h[0]),0),stage=['Bare ground','Pioneer patch','Meadow','Young forest','Thriving web','Sanctuary'][total<1?0:total<6?1:total<14?2:total<24?3:total<40?4:5];
+ const reset=el('button',{textContent:'Reset ecosystem'});reset.onclick=()=>{if(!reset.dataset.sure){reset.dataset.sure=1;reset.textContent='Tap again to erase ecosystem progress';return}S=fresh();msg='';save();panel();if(calm())window.wlRedraw?.()};
+ box.replaceChildren(el('h2',{textContent:'🌍 Ecosystem Builder'}),
+  el('p',{className:'small',textContent:'Spend seeds to restore habitat and watch the world above change. Earn seeds by answering questions, observing visitors, or simply being here. Nothing is lost when you leave.'}),
+  el('p',{},el('strong',{id:'wlSeeds',textContent:`🌱 ${S.seeds} seeds`}),` · ${stage} `,el('progress',{max:50,value:total,ariaLabel:'Restoration progress'})),
+  el('div',{className:'wl-habitats'},...H.map(([k,icon,name,need,facts])=>{const n=L(k),ok=met(need),b=el('button',{textContent:n>4?'Fully restored':ok?`${ACT[k][n]}: ${COST[n]} 🌱`:needs(need),disabled:n>4||!ok});
+   b.onclick=()=>{if(S.seeds<COST[n]){b.textContent=`${COST[n]-S.seeds} more seeds needed`;return}S.seeds-=COST[n];S.lv[k]=n+1;save();burst(b,60);panel();if(calm())window.wlRedraw?.()};
+   return el('article',{},el('h3',{textContent:`${icon} ${name} ${'●'.repeat(n)}${'○'.repeat(5-n)}${n>4?' ⭐':''}`}),el('p',{className:'small',textContent:n?`${ACT[k][n-1]}. ${facts[Math.ceil(n/2)-1]}`:'Restore it to discover how it helps.'}),b)})),
+  report(),quiz(),quests(),el('h3',{textContent:'📔 Field guide'}),
+  el('div',{className:'wl-habitats'},...V.map(([icon,name,need,fact])=>{const here=met(need),seen=S.seen.includes(name),b=el('button',{textContent:seen?'Observed ✓':'Observe quietly (+10 🌱)',disabled:!here||seen});
+   b.onclick=()=>{S.seen.push(name);S.seeds+=10;save();burst(b,30);panel()};
+   return el('article',{},el('h3',{textContent:here?`${icon} ${name}`:'❔ Not here yet'}),el('p',{className:'small',textContent:seen?fact:here?'A visitor has arrived.':needs(need)}),b)})),reset)}
+new MutationObserver(()=>{if(!document.getElementById('wlEcoPanel'))panel()}).observe(main,{childList:true,subtree:true});panel();
+setInterval(()=>{const n=document.getElementById('wlSeeds');if(document.hidden||!n)return;S.seeds+=2+Math.floor(H.reduce((n,h)=>n+L(h[0]),0)/4);save();n.textContent=`🌱 ${S.seeds} seeds`},15000);
+
+/* Visitors on the canvas, plus simple markers when WebGPU is unavailable */
+const visitors=(c,t)=>{c.save();c.font='30px system-ui';c.textAlign='center';c.shadowColor='#fffbe0';c.shadowBlur=14;V.forEach(([icon,,need,,x,y],i)=>{if(met(need))c.fillText(icon,x+Math.sin(t*.7+i*2)*24,y+Math.sin(t*1.9+i)*8)});c.restore()};
+window.wlEcoFlat=(c,t=0)=>{c.save();c.font='28px system-ui';H.forEach(([k,icon],i)=>{for(let j=0;j<L(k);j++)c.fillText(icon,30+i*145+j*32,436)});c.restore();visitors(c,t)};
+
+/* WebGPU landscape */
+const LAND=`struct U{a:vec4f,b:vec4f,c:vec4f,d:vec4f,e:vec4f}
+@group(0)@binding(0)var<uniform>u:U;
+@vertex fn vs(@builtin(vertex_index)i:u32)->@builtin(position)vec4f{var v=array<vec2f,3>(vec2f(-1,-3),vec2f(-1,1),vec2f(3,1));return vec4f(v[i],0,1);}
+fn hs(n:f32)->f32{return fract(sin(n*127.1)*43758.5453);}
+fn h2(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
+fn ns(p:vec2f)->f32{let i=floor(p);let f=fract(p);let s=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2f(1,0)),s.x),mix(h2(i+vec2f(0,1)),h2(i+vec2f(1,1)),s.x),s.y);}
+fn fbm(q:vec2f)->f32{var p=q;var a=.5;var v=0.0;for(var i=0;i<5;i++){v+=a*ns(p);p=p*2.02+vec2f(3.1,1.7);a*=.5;}return v;}
+// sun rays, stars, aurora and lit clouds
+fn sky(uv:vec2f,t:f32,night:f32,dusk:f32,lv:f32)->vec3f{
+ var col=mix(vec3f(.2,.45,.82),mix(vec3f(.8,.91,.95),vec3f(1,.66,.45),dusk),smoothstep(0.0,.62,uv.y));
+ col=mix(col,mix(vec3f(.01,.02,.09),vec3f(.1,.2,.32),smoothstep(0.0,.62,uv.y)),night);
+ let s=(uv-vec2f(.8,.17))*vec2f(2,1);let r=length(s);let an=atan2(s.y,s.x);
+ let rays=ns(vec2f(an*7.0+t*.12,t*.05))*ns(vec2f(an*17.0-t*.09,2.0));
+ let sun=mix(vec3f(1,.86,.55),vec3f(.75,.82,1),night);
+ col+=sun*(exp(-r*5.0)*.55+rays*exp(-r*1.6)*.7*(1.0-night*.7));
+ col=mix(col,sun*1.15,1.0-smoothstep(.068,.076,r));
+ let g=floor(uv*vec2f(520,260));col+=vec3f(night*step(.997-.001*lv,h2(g))*(.5+.5*sin(t*2.5+h2(g.yx)*6.28)));
+ let w=fbm(vec2f(uv.x*4.0+t*.06,t*.05));let d=(uv.y-.08-w*.34)*11.0;
+ col+=exp(-d*d)*mix(vec3f(.15,1,.6),vec3f(.6,.3,1),clamp(w*1.6-.3,0.0,1.0))*night*(.3+.25*lv)*(.6+.8*ns(vec2f(uv.x*90.0+w*8.0,t*.4)));
+ let cl=smoothstep(.48,.8,fbm(uv*vec2f(3.5,8.0)+vec2f(t*.02,0)))*(1.0-smoothstep(.25,.52,uv.y));
+ return mix(col,mix(mix(vec3f(1),sun,exp(-r*1.5)),vec3f(.16,.2,.32),night),cl*.85);}
+// broadleaf crowns: green, golden in autumn, bare twigs in winter
+fn crowns(uv:vec2f,n:f32,y0:f32,r:f32,dens:f32,autumn:f32,winter:f32)->vec4f{
+ let x=uv.x*n;var m=vec4f(0);
+ for(var k=-1.0;k<=1.0;k+=1.0){let i=floor(x)+k;if(hs(i*5.1+n)<dens){
+  let rr=r*(.7+.6*hs(i+n*3.0));let c=vec2f((i+.5+(hs(i*2.3)-.5)*.6)/n,y0-rr*1.5);let q=(uv-c)*vec2f(2,1);
+  if(abs(uv.x-c.x)<.0035&&uv.y>c.y&&uv.y<y0){m=vec4f(.25,.17,.11,1);}
+  if(length(q)+rr*.35*(ns(q*70.0+i)-.5)<rr){let leaf=mix(mix(vec3f(.12,.36,.1),vec3f(.34,.55,.16),clamp(.5-q.y/rr*.5+q.x/rr*.25,0.0,1.0)),vec3f(.86,.42,.08)*(.8+.4*hs(i)),autumn);
+   let a=mix(1.0,step(.8,ns(q*85.0)),winter);if(a>0.0){m=vec4f(leaf,a);}}}}
+ return m;}
+// tiered conifers that sway
+fn trees(uv:vec2f,n:f32,y0:f32,hgt:f32,density:f32,t:f32)->f32{
+ let x=uv.x*n;var m=0.0;
+ for(var k=-1.0;k<=1.0;k+=1.0){let i=floor(x)+k;if(hs(i*7.3+n)<density){
+  let hy=(y0+.02*hs(i*3.0)-uv.y)/(hgt*(.55+.75*hs(i+n)));
+  let cx=i+.5+(hs(i*1.9)-.5)*.5+sin(t*1.3+i)*.07*hy;
+  if(hy>0.0&&hy<1.0&&abs(x-cx)<(1.0-hy)*.62*(.65+.35*fract(-hy*6.0))){m=1.0;}}}
+ return m;}
+@fragment fn fs(@builtin(position)pos:vec4f)->@location(0)vec4f{
+ let uv=pos.xy/u.a.xy;let t=u.a.z;let night=u.a.w;let soil=u.b.x;let water=u.b.y;let meadow=u.b.z;let forest=u.b.w;
+ let shelter=u.c.x;let clean=u.c.y;let winter=u.c.z;let dusk=u.c.w;let hedge=u.d.x;let pol=u.d.y;let corr=u.d.z;let sci=u.d.w;let autumn=u.e.x;
+ var col=sky(uv,t,night,dusk,clean);let haze=col;let dim=mix(vec3f(1),vec3f(.3,.38,.58),night);
+ for(var i=0.0;i<3.0;i+=1.0){let top=.5+i*.095-(.34-i*.08)*fbm(vec2f(uv.x*(2.4+i)+i*7.0,i));
+  if(uv.y>top){var c=mix(vec3f(.34,.47,.64),vec3f(.17,.4,.29),i*.5)*dim*(.8+.4*fbm(uv*vec2f(30,55)));
+   c=mix(c,vec3f(.95,.97,1)*dim,(1.0-smoothstep(.01,.06,uv.y-top+.02*ns(uv*60.0)))*max(1.0-i*.6,winter));
+   col=mix(c,haze,.42-i*.18);}}
+ if(forest>0.0){col=mix(col,mix(vec3f(.07,.25,.2)*dim,haze,.25),trees(uv,46.0,.71,.13,forest/3.0,t));
+  col=mix(col,vec3f(.04,.17,.11)*dim*(.8+.5*ns(uv*90.0)),trees(uv,24.0,.77,.23,forest/3.2-.1,t));}
+ if(forest>1.0){let cr=crowns(uv,14.0,.79,.075,(forest-1.0)/2.4,autumn,winter);col=mix(col,cr.rgb*dim,cr.a);}
+ let gtop=.73+.025*sin(uv.x*6.0)-.02*fbm(vec2f(uv.x*5.0,4.0));
+ if(uv.y>gtop){var g=mix(vec3f(.56,.41,.27),vec3f(.23,.52,.19),clamp(soil/3.0+meadow*.12,0.0,1.0))*(.7+.6*fbm(uv*vec2f(40,90)));
+  g=mix(g,vec3f(.9,.94,.99),winter*.85);g=mix(g,g*vec3f(1.25,.9,.55),autumn*.5);col=g*dim*(1.12-(uv.y-gtop)*1.3);}
+ // pond to wetland with reflections and glints
+ if(water>0.0){let q=(uv-vec2f(.74,.8))/vec2f(.09+.055*water,.03+.014*water);let edge=length(q)+.18*ns(uv*22.0);
+  if(edge<1.0){let rip=sin(uv.y*190.0+t*2.0+ns(uv*30.0)*5.0)*.006;
+   var w=sky(vec2f(uv.x+rip,(1.0-uv.y)*2.2),t,night,dusk,clean)*vec3f(.55,.72,.82);
+   w+=vec3f(1,.95,.8)*step(.86,ns(vec2f(uv.x*160.0+t,uv.y*420.0-t*3.0)))*.35;
+   w+=vec3f(.09)*smoothstep(.8,.99,sin(length(q)*22.0-t*3.0));
+   col=mix(w,col,smoothstep(.9,1.0,edge));}}
+ // stream, hedgerow, bee hotel, trail and field sign
+ if(water>1.4){let sx=.56+.07*sin(uv.y*17.0+1.0);if(uv.y>.52&&uv.y<gtop+.03&&abs(uv.x-sx)<.004+.02*max(uv.y-.5,0.0)){col=mix(sky(vec2f(uv.x,(1.0-uv.y)*2.2),t,night,dusk,clean)*vec3f(.6,.75,.85),vec3f(1),step(.88,ns(vec2f(uv.x*220.0,uv.y*60.0-t*4.0)))*.5);}}
+ if(hedge>0.0){for(var i=0.0;i<8.0;i+=1.0){if(i<hedge*2.7){let c=vec2f(select(.03+i*.045,.97-(i-4.0)*.045,i>=4.0),.82-.01*hs(i));let q=(uv-c)*vec2f(2,1);let r=.05+.02*hs(i+3.0);
+   if(length(q)+.012*(ns(q*90.0)-.5)<r){var b=mix(vec3f(.1,.3,.1),vec3f(.35,.55,.2),clamp(.7-q.y/r*.5,0.0,1.0));b=mix(b,vec3f(.75,.3,.1),autumn*.6);b=mix(b,vec3f(.9,.95,1),winter*.7);
+    b=mix(b,vec3f(.85,.1,.15),step(.93,ns(q*70.0))*(1.0-winter));col=b*dim;}}}}
+ if(pol>0.0){let q=(uv-vec2f(.2,.8))*vec2f(2,1);if(abs(q.x)<.03&&abs(q.y)<.04){col=mix(vec3f(.45,.3,.17),vec3f(.08,.05,.03),step(length(fract(q*vec2f(70,60)+.5)-.5),.2))*dim;}}
+ if(corr>0.0){let py=.79+.02*sin(uv.x*9.0);if(abs(uv.y-py)<.004+.004*corr&&uv.y>gtop){col=mix(col,vec3f(.7,.58,.42)*dim,.55);col=mix(col,vec3f(.3,.22,.15),step(.9,fract(uv.x*55.0))*.5);}}
+ if(sci>0.0){let q=uv-vec2f(.935,.76);if((abs(q.x)<.004&&q.y>-.04&&q.y<.07)||(abs(q.x)<.035&&abs(q.y+.045)<.014)||(abs(q.x-.012)<.014&&abs(q.y-.07)<.01)){col=select(vec3f(.4,.27,.15),vec3f(.9,.35,.25),abs(q.y-.07)<.011)*dim;}}
+ // brush pile, snag, nurse log
+ if(shelter>0.0){let wood=vec3f(.34,.22,.13)*dim;
+  for(var i=0.0;i<7.0;i+=1.0){let a=vec2f(.1+hs(i)*.05,.83);let e=vec2f((hs(i+9.0)-.5)*.22,-.03-hs(i+3.0)*.05);let p=(uv-a)*vec2f(2,1);
+   if(length(p-e*clamp(dot(p,e)/dot(e,e),0.0,1.0))<.005){col=wood*(.8+.5*hs(i));}}
+  if(shelter>1.0){let sx=(uv.x-.055)*2.0;
+   if((abs(sx+sin(uv.y*30.0)*.002)<.013*uv.y&&uv.y>.5&&uv.y<.87)||(abs(uv.y-.6+sx*.5)<.006&&sx>0.0&&sx<.07)){col=wood*(.8+.4*ns(uv*vec2f(300,60)));}
+   if(length(vec2f(sx,uv.y-.66))<.008){col=vec3f(.06,.04,.03);}}
+  if(shelter>2.0){let p=(uv-vec2f(.3,.84))*vec2f(2,1);if(length(p-vec2f(clamp(p.x,-.1,.1),0))<.022){col=mix(wood,vec3f(.3,.55,.18)*dim,step(.5,fbm(uv*60.0))*step(p.y,0.0))*(1.1-p.y*14.0);}}}
+ // swaying grass and wildflowers
+ if(uv.y>.74&&soil+meadow>0.0){for(var k=0.0;k<2.0;k+=1.0){let n=150.0-k*60.0;let x=uv.x*n+k*.5;let i=floor(x);
+   let tall=(.025+.05*hs(i+k*91.0))*(.35+.25*max(meadow,soil*.5));let y0=.86+k*.03-.04*hs(i*3.7+k);
+   let hy=(y0-uv.y)/tall;let sway=sin(t*1.6+i*.13)*.3;
+   if(hy>0.0&&hy<1.0&&abs(fract(x)-.5-sway*hy*hy)<.24*(1.0-hy)){col=mix(mix(vec3f(.1,.32,.09),vec3f(.6,.82,.28),hy),vec3f(.9,.95,1),winter*.6*hy)*dim;}
+   if(hs(i*5.3+k)<(meadow*.08+pol*.12)*(1.0-winter)){let d=vec2f((fract(x)-.5-sway)/n*2.0,uv.y-y0+tall);let hue=hs(i*9.1);
+    let petal=mix(mix(vec3f(1,.42,.6),vec3f(1,.85,.22),step(.33,hue)),vec3f(.64,.55,1),step(.66,hue));
+    col=mix(col,petal*dim+petal*.25*night,1.0-smoothstep(.7/n,1.0/n,length(d)*(1.0+.3*sin(atan2(d.y,d.x)*5.0))));
+    col=mix(col,vec3f(1,.95,.6),1.0-smoothstep(.2/n,.35/n,length(d)));}}}
+ // soil cutaway: roots, mycelium, worms
+ if(uv.y>.885){let d=(uv.y-.885)/.115;var g=mix(vec3f(.19,.11,.06),vec3f(.43,.32,.21),d)*(.7+.6*fbm(uv*vec2f(70,180)));
+  g=mix(g,vec3f(.52,.52,.55),step(.8,ns(uv*vec2f(22,60)+3.0))*step(.35,d)*.6);
+  for(var k=0.0;k<9.0;k+=1.0){if(k<3.0+forest*2.0+meadow*2.0){let xr=.04+.92*hs(k+11.0)+sin(d*8.0+k*2.0)*.014+d*(hs(k+5.0)-.5)*.1;
+    if(abs(uv.x-xr)<.0012+.0028*(1.0-d)&&d<.35+.65*hs(k+2.0)){g=vec3f(.5,.36,.2)*(.8+.3*ns(uv*200.0));}}}
+  let my=abs(ns(uv*vec2f(100,200)+vec2f(0,t*.03))-.5);g+=vec3f(.7,.95,.9)*(1.0-smoothstep(0.0,.012,my))*soil*.3*(.6+.4*sin(t*2.0+uv.x*40.0));
+  if(soil>1.2){let wy=.945+.01*sin(uv.x*240.0+t*1.5);if(abs(uv.y-wy)<.0045&&abs(uv.x-.35-.02*sin(t*.4))<.045){g=vec3f(.85,.5,.5);}if(abs(uv.y-wy-.02)<.0045&&abs(uv.x-.66+.02*sin(t*.3))<.04){g=vec3f(.8,.45,.48);}}
+  col=mix(col,g*dim,smoothstep(.885,.892,uv.y));}
+ // fireflies arrive with dark skies and flowers
+ for(var i=0.0;i<22.0;i+=1.0){if(i<clean*meadow*2.5){let p=vec2f(fract(hs(i)+t*.02*(hs(i+4.0)-.5)),.58+.32*hs(i+2.0)+.025*sin(t*.9+i));let d=(uv-p)*vec2f(2,1);
+   col+=vec3f(.95,1,.45)*(exp(-dot(d,d)*30000.0)+.25*exp(-dot(d,d)*2500.0))*(.5+.5*sin(t*3.0+i*2.0))*(.35+.65*max(night,dusk));}}
+ // colour grade and vignette
+ let v=uv-.5;col=clamp(col*(1.08-.4*dot(v,v)),vec3f(0),vec3f(1));
+ col=mix(col,col*col*(3.0-2.0*col),.3);let l=dot(col,vec3f(.3,.59,.11));
+ return vec4f(mix(vec3f(l),col,1.16),1);
+}
+`;
+try{
+ const adapter=await navigator.gpu?.requestAdapter();if(!adapter)return;
+ const device=await adapter.requestDevice(),format=navigator.gpu.getPreferredCanvasFormat(),module=device.createShaderModule({code:LAND});
+ const pipe=await device.createRenderPipelineAsync({layout:'auto',vertex:{module,entryPoint:'vs'},fragment:{module,entryPoint:'fs',targets:[{format}]}});
+ const ubo=device.createBuffer({size:80,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),group=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:ubo}}]});
+ const cv=el('canvas',{width:640,height:320}),cx=cv.getContext('webgpu');cx.configure({device,format,alphaMode:'opaque'});
+ const land=(c,t,season,weather)=>{const w=Math.max(320,Math.min(body.dataset.fx==='gentle'?640:1400,c.canvas.width)),h=Math.round(w/2),hour=new Date().getHours();
+  if(cv.width!==w){cv.width=w;cv.height=h}
+  {const f=k=>L(k)*.6;device.queue.writeBuffer(ubo,0,new Float32Array([w,h,t,weather==='Aurora'||body.dataset.theme==='dark'?1:0,f('soil'),f('water'),f('meadow'),f('trees'),f('shelter'),f('sky'),season==='Winter'||weather==='Snow'?1:0,hour<8||hour>=17?1:0,f('hedge'),f('pollin'),f('corridor'),f('science'),/Autumn|Fall/.test(season)?1:0,season==='Spring'?1:0,0,0]))}
+  const enc=device.createCommandEncoder(),pass=enc.beginRenderPass({colorAttachments:[{view:cx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store'}]});
+  pass.setPipeline(pipe);pass.setBindGroup(0,group);pass.draw(3);pass.end();device.queue.submit([enc.finish()]);
+  c.drawImage(cv,0,0,900,450);visitors(c,t);return true};
+ const probe=el('canvas',{width:8,height:8}).getContext('2d',{willReadFrequently:true});land(probe,0);if(!probe.getImageData(2,2,1,1).data[3])return;
+ window.wlEco=(...a)=>body.dataset.fx!=='off'&&land(...a);
+ device.lost.then(()=>{delete window.wlEco;window.wlRedraw?.()});
+ window.wlRedraw?.();
+}catch{}
+})();
+</script>
+</body>
+</html>
