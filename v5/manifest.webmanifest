@@ -1,0 +1,1 @@
+{"name":"Wonderlings","short_name":"Wonderlings","description":"A cosy virtual companion game with a living ecosystem. Everything stays on your device.","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#10231c","theme_color":"#2f7a62","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
